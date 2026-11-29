@@ -128,6 +128,12 @@ button:focus-visible { outline: 2px solid var(--gol); outline-offset: 2px; }
 .dokun-turbo .ikon-pedal, #hud.pedalli .dokun-turbo .ikon-alev { display: none; }
 #hud.pedalli .dokun-turbo .ikon-pedal { display: inline; }
 #dokun-zil { display: none; } #hud.pedalli #dokun-zil { display: grid; }      /* zil yalnız pedallı üç tekerde */
+#dokun-civi[hidden] { display: none; }      /* çivili şerit düğmesi yalnız elde şerit varken (CIVI) */
+#civi { align-self: flex-end; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 6px; background: rgba(16, 20, 26, 0.25); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); font-family: var(--f-baslik); font-weight: 800; font-size: 18px; line-height: 1; }
+#civi[hidden] { display: none; }
+#civi .ikon { width: 22px; height: 22px; color: var(--kehribar); }
+#civi .tus { font-size: 11px; font-weight: 700; padding: 2px 4px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 3px; opacity: 0.85; }
+@media (pointer: coarse) { #civi .tus { display: none; } }
 /* viraj uyarısı: ekranın üst üçte birinde, ortada */
 /* Tek yön işareti (25 Kas): viraj okları yön okunun içinde; kavşakta ok, virajda çift ok, ikisi yoksa bayrak ve kontrol noktasına kalan metre */
 #ok-v, #ok-b { display: none; }
@@ -492,9 +498,10 @@ tr.ben td { color: var(--kehribar); font-weight: 600; }
   <div class="dokun dokun-sol"><button type="button" data-t="l" aria-label="Sola" data-i18n-aria="hud.sola"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-t="r" aria-label="Sağa" data-i18n-aria="hud.saga"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <button id="ipucu" type="button" hidden></button>
   <div class="dokun dokun-sag"><button type="button" data-t="h" aria-label="El freni" data-i18n-aria="hud.elFreni"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.2 16.6V7.6h2.9a2.55 2.55 0 0 1 0 5.1h-2.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-t="b" aria-label="Fren" data-i18n-aria="hud.fren"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="7.2" width="15.6" height="10.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.4v4M12 10.4v4M15.8 10.4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button type="button" data-t="g" aria-label="Gaz" data-i18n-aria="hud.gaz"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.8" width="8" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.6 7.6h2.8M10.6 11.8h2.8M10.6 16h2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
-  <div class="dokun dokun-turbo"><button type="button" id="dokun-zil" aria-label="Zil" data-i18n-aria="hud.zil"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.6h12l-1.7-2.3V10a4.3 4.3 0 0 0-8.6 0v4.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0M12 3.6v1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="dokun-n" data-t="n" aria-label="Turbo" data-i18n-aria="hud.turbo"><svg class="ikon ikon-pedal" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="4"/><path d="M10 11l5.5 6.5M13 18.5h6M4.2 6.6a8 8 0 0 1 9.6-2.9"/></g></svg><svg class="ikon ikon-alev" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.9 3.4 5 5.2 5 10.2a5 5 0 0 1-10 0c0-2.4 1.3-4 2.7-5.1.2 1.9 1.1 2.9 2.3 3.3.3-3.3-1-5.8 0-8.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+  <div class="dokun dokun-turbo"><button type="button" id="dokun-zil" aria-label="Zil" data-i18n-aria="hud.zil"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.6h12l-1.7-2.3V10a4.3 4.3 0 0 0-8.6 0v4.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0M12 3.6v1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="dokun-civi" aria-label="Çivili şerit bırak" data-i18n-aria="hud.civi" hidden><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.6" y="14.6" width="18.8" height="4.6" rx="1"/><path d="M5 14.6l1.6-6 1.6 6M10.4 14.6l1.6-7.4 1.6 7.4M15.8 14.6l1.6-6 1.6 6"/></g></svg></button><button type="button" id="dokun-n" data-t="n" aria-label="Turbo" data-i18n-aria="hud.turbo"><svg class="ikon ikon-pedal" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="4"/><path d="M10 11l5.5 6.5M13 18.5h6M4.2 6.6a8 8 0 0 1 9.6-2.9"/></g></svg><svg class="ikon ikon-alev" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.9 3.4 5 5.2 5 10.2a5 5 0 0 1-10 0c0-2.4 1.3-4 2.7-5.1.2 1.9 1.1 2.9 2.3 3.3.3-3.3-1-5.8 0-8.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
   <div class="sag-alt">
     <div id="can-kap"><div id="can" role="meter" aria-label="Araç sağlığı" data-i18n-aria="hud.can" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" hidden><div id="can-k"></div><div id="can-d"></div></div><span id="can-yazi" aria-hidden="true"></span></div>
+    <div id="civi" hidden aria-label="Çivili şerit" data-i18n-aria="hud.civiSayi"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.6" y="14.6" width="18.8" height="4.6" rx="1"/><path d="M5 14.6l1.6-6 1.6 6M10.4 14.6l1.6-7.4 1.6 7.4M15.8 14.6l1.6-6 1.6 6"/></g></svg><span id="civi-n">0</span><span class="tus">E</span></div>
     <div id="turbo" role="meter" aria-label="Turbo" data-i18n-aria="hud.turbo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="turbo-d"></div></div>
     <div id="hiz-n">0</div>
     <div class="hiz-yan"><div id="vites">B</div><div class="etiket" data-i18n="hud.kmsa">km/sa</div></div>
@@ -6431,12 +6438,13 @@ const DIL = {
     'hud.can': 'Araç sağlığı', 'yh.kayma': 'Kayma', 'yh.hava': 'Havada {0} sn', 'yh.golge': 'Rüzgâr gölgesi', 'yh.devir': '{0} saf dışı', 'yh.nitro': 'Nitro', 'yh.kaza': 'Ağır hasar!', 'yh.kaza.alt': 'Nitro bitti, araç birkaç saniye yavaş çeker', 'yh.prim': 'gösteri primi +{0} ₺',
     'menu.galeri': 'Galeri', 'gal.four-door-super-saloon': 'Süper Sedan', 'gal.american-v8-supercar': 'V8 Süper', 'gal.super-suv': 'Süper SUV', 'gal.front-engine-track-supercar': 'Pist Süperi', 'gal.wedge-supercar': 'Kama', 'gal.gt-race-supercar': 'GT Yarış', 'gal.electric-hypercar': 'Elektrikli Hiper',
     'gal.veri': 'hız +%{0} · itiş +%{1}', 'gal.temel': 'ilk araban', 'gal.garajda': 'garajda', 'gal.secili': 'seçili', 'gal.eksik': '{0} ₺ eksik', 'vit.al': 'Satın al · {0} ₺', 'vit.sur': 'Bunu sür', 'vit.secili': 'Şu an bunu sürüyorsun', 'vit.eksik': '{0} ₺ eksik',
-    'ev.turnuva': 'Kale Tırmanış Turnuvası', 'ev.turnuva.alt': 'Sekiz yarışmacı, üç tur eleme: her turda bir rakiple kaleye tırman, uçurumdan atla, başlangıca ilk dönen kazanır',
+    'ev.turnuva': 'Kale Tırmanış Turnuvası', 'ev.turnuva.alt': 'Sekiz yarışmacı, üç tur eleme. Kaleye tırman, uçurumdan atla, dev rampayla tepeye geri çık; çivili şeritle rakibin lastiğini patlat',
     'trn.adlar': ['Tuşba', 'Erek', 'Edremit', 'Gevaş', 'Muradiye', 'Çaldıran', 'Erciş'], 'trn.ad.0': 'Çeyrek final', 'trn.ad.1': 'Yarı final', 'trn.ad.2': 'Final',
     'trn.cikti.1': 'Yarı finaldesin', 'trn.cikti.2': 'Finaldesin', 'trn.elendin': 'Elendin', 'trn.sampiyon': 'Şampiyon oldun', 'trn.siradaki': 'Sıradaki rakibin {0}',
     'trn.elendinNot': '{0} turu senden önce bitirdi', 'trn.gectin': '{0} geride kaldı', 'trn.gecti': '{0} bitirdi', 'trn.sonraki': 'Sonraki tur', 'trn.yeni': 'Yeni turnuva',
+    'civi.aldin': 'Çivili şerit', 'civi.patladi': 'Lastiğin patladı!', 'civi.patladiCivi': 'Çivili şeride bastın', 'civi.patladiYan': '{0} yandan vurdu', 'civi.patlattin': '{0} lastiği patladı', 'civi.yanVurdun': 'Yandan vurdun, {0} lastiği patladı', 'civi.rakipPatladi': '{0} lastiği patladı', 'civi.dikkat': '{0} arkasına çivi döktü!', 'hud.civi': 'Çivili şerit bırak', 'hud.civiSayi': 'Çivili şerit', 'rk.civi': 'çivi', 'rk.patlak': 'lastik patladı',
     'trn.obur': 'Öbür eşleşmeler', 'trn.kazanan': 'Kazanan', 'trn.menuVeri': 'Sırada {0} · şampiyona {1} ₺',
-    'ev.tirmanis': 'Kale Tırmanışı', 'ev.tirmanis.alt': 'Sırta tırman, burçtan uçuruma atla, kalenin çevresini dolaşıp başlangıca dön',
+    'ev.tirmanis': 'Kale Tırmanışı', 'ev.tirmanis.alt': 'Sırta tırman, burçtan uçuruma atla, Eski Van’dan dev rampayla kalenin tepesine çık',
     'ev.abali-yolu': 'Abalı Yolu', 'ev.abali-yolu.alt': 'Köyün içinden kayak merkezine: rampalardan uç, lastik duvarlara dikkat',
     'ev.pist-inisi': 'Pist Atlayışı', 'ev.pist-inisi.alt': 'Zirveden kayak merkezine: rampalar, lastik duvarlar, bol uçuş',
     'ev.turist-servisi': 'Turist Servisi', 'ev.turist-servisi.alt': 'Kavşakta bekleyen kayakçıları al, sarsmadan kayak merkezine çıkar',
@@ -6636,12 +6644,13 @@ const DIL = {
     'hud.can': 'Car health', 'yh.kayma': 'Drift', 'yh.hava': 'Air time {0} s', 'yh.golge': 'Slipstream', 'yh.devir': '{0} knocked out', 'yh.nitro': 'Nitro', 'yh.kaza': 'Heavy damage!', 'yh.kaza.alt': 'Nitro lost, the car pulls weakly for a few seconds', 'yh.prim': 'stunt bonus +{0} ₺',
     'menu.galeri': 'Showroom', 'gal.four-door-super-saloon': 'Super Saloon', 'gal.american-v8-supercar': 'V8 Supercar', 'gal.super-suv': 'Super SUV', 'gal.front-engine-track-supercar': 'Track Supercar', 'gal.wedge-supercar': 'Wedge', 'gal.gt-race-supercar': 'GT Racer', 'gal.electric-hypercar': 'Electric Hypercar',
     'gal.veri': 'speed +{0}% · thrust +{1}%', 'gal.temel': 'your first car', 'gal.garajda': 'in garage', 'gal.secili': 'selected', 'gal.eksik': '{0} ₺ short', 'vit.al': 'Buy · {0} ₺', 'vit.sur': 'Drive this', 'vit.secili': 'You are driving this', 'vit.eksik': '{0} ₺ short',
-    'ev.turnuva': 'Castle Climb Tournament', 'ev.turnuva.alt': 'Eight drivers, three knockout rounds: climb the castle, jump off the cliff, first back to the start wins',
+    'ev.turnuva': 'Castle Climb Tournament', 'ev.turnuva.alt': 'Eight drivers, three knockout rounds. Climb the castle, jump off the cliff, ride the giant ramp back to the top; burst your rival’s tyres with spike strips',
     'trn.adlar': ['Tuşba', 'Erek', 'Edremit', 'Gevaş', 'Muradiye', 'Çaldıran', 'Erciş'], 'trn.ad.0': 'Quarter-final', 'trn.ad.1': 'Semi-final', 'trn.ad.2': 'Final',
     'trn.cikti.1': 'You are in the semi-final', 'trn.cikti.2': 'You are in the final', 'trn.elendin': 'Knocked out', 'trn.sampiyon': 'You are the champion', 'trn.siradaki': 'Next rival: {0}',
     'trn.elendinNot': '{0} finished the lap before you', 'trn.gectin': '{0} is behind you', 'trn.gecti': '{0} has finished', 'trn.sonraki': 'Next round', 'trn.yeni': 'New tournament',
+    'civi.aldin': 'Spike strip', 'civi.patladi': 'Tyre burst!', 'civi.patladiCivi': 'You ran over a spike strip', 'civi.patladiYan': '{0} rammed your side', 'civi.patlattin': '{0} burst a tyre', 'civi.yanVurdun': 'Side hit, {0} burst a tyre', 'civi.rakipPatladi': '{0} burst a tyre', 'civi.dikkat': '{0} dropped spikes behind!', 'hud.civi': 'Drop spike strip', 'hud.civiSayi': 'Spike strips', 'rk.civi': 'spikes', 'rk.patlak': 'flat tyre',
     'trn.obur': 'Other matches', 'trn.kazanan': 'Winner', 'trn.menuVeri': 'Next: {0} · champion wins {1} ₺',
-    'ev.tirmanis': 'Castle Climb', 'ev.tirmanis.alt': 'Climb the ridge, jump off the cliff by the tower, circle the castle back to the start',
+    'ev.tirmanis': 'Castle Climb', 'ev.tirmanis.alt': 'Climb the ridge, jump off the cliff by the tower, ride the giant ramp from Old Van back to the top',
     'ev.abali-yolu': 'Abalı Road', 'ev.abali-yolu.alt': 'Through the village to the ski centre: fly off the ramps, mind the tyre walls',
     'ev.pist-inisi': 'Piste Jumps', 'ev.pist-inisi.alt': 'From the summit to the ski centre: ramps, tyre walls, lots of air',
     'ev.turist-servisi': 'Tourist Shuttle', 'ev.turist-servisi.alt': 'Pick up the skiers at the junction and drive them up to the ski centre smoothly',
@@ -6840,12 +6849,13 @@ const DIL = {
     'hud.can': 'سلامت خودرو', 'yh.kayma': 'دریفت', 'yh.hava': '{0} ثانیه در هوا', 'yh.golge': 'بادپناه', 'yh.devir': '{0} از دور خارج شد', 'yh.nitro': 'نیترو', 'yh.kaza': 'آسیب سنگین!', 'yh.kaza.alt': 'نیترو تمام شد، خودرو چند ثانیه ضعیف می‌کشد', 'yh.prim': 'پاداش نمایش +{0} ₺',
     'menu.galeri': 'نمایشگاه', 'gal.four-door-super-saloon': 'سدان سوپر', 'gal.american-v8-supercar': 'سوپر هشت‌سیلندر', 'gal.super-suv': 'شاسی‌بلند سوپر', 'gal.front-engine-track-supercar': 'سوپر پیست', 'gal.wedge-supercar': 'گوه‌ای', 'gal.gt-race-supercar': 'مسابقه‌ای', 'gal.electric-hypercar': 'هایپر برقی',
     'gal.veri': 'سرعت +{0}٪ · رانش +{1}٪', 'gal.temel': 'نخستین خودروی تو', 'gal.garajda': 'در گاراژ', 'gal.secili': 'انتخاب‌شده', 'gal.eksik': '{0} ₺ کم داری', 'vit.al': 'خرید · {0} ₺', 'vit.sur': 'با این برو', 'vit.secili': 'الان با همین می‌رانی', 'vit.eksik': '{0} ₺ کم داری',
-    'ev.turnuva': 'تورنمنت صعود به قلعه', 'ev.turnuva.alt': 'هشت شرکت‌کننده، سه دور حذفی: از قلعه بالا برو، از پرتگاه بپر؛ هر که زودتر به نقطهٔ شروع برگردد برنده است',
+    'ev.turnuva': 'تورنمنت صعود به قلعه', 'ev.turnuva.alt': 'هشت شرکت‌کننده، سه دور حذفی. از قلعه بالا برو، از پرتگاه بپر، با سکوی بزرگ دوباره به بالا برگرد؛ با نوار میخ‌دار لاستیک رقیب را بترکان',
     'trn.adlar': ['توشبا', 'ارک', 'ادرمیت', 'گواش', 'مرادیه', 'چالدران', 'ارجیش'], 'trn.ad.0': 'یک‌چهارم نهایی', 'trn.ad.1': 'نیمه‌نهایی', 'trn.ad.2': 'فینال',
     'trn.cikti.1': 'به نیمه‌نهایی رسیدی', 'trn.cikti.2': 'به فینال رسیدی', 'trn.elendin': 'حذف شدی', 'trn.sampiyon': 'قهرمان شدی', 'trn.siradaki': 'رقیب بعدی: {0}',
     'trn.elendinNot': '{0} دور را زودتر از تو تمام کرد', 'trn.gectin': '{0} عقب ماند', 'trn.gecti': '{0} تمام کرد', 'trn.sonraki': 'دور بعد', 'trn.yeni': 'تورنمنت تازه',
+    'civi.aldin': 'نوار میخ‌دار', 'civi.patladi': 'لاستیکت ترکید!', 'civi.patladiCivi': 'از روی نوار میخ‌دار رد شدی', 'civi.patladiYan': '{0} از پهلو به تو کوبید', 'civi.patlattin': 'لاستیک {0} ترکید', 'civi.yanVurdun': 'از پهلو زدی، لاستیک {0} ترکید', 'civi.rakipPatladi': 'لاستیک {0} ترکید', 'civi.dikkat': '{0} پشت سرش میخ ریخت!', 'hud.civi': 'انداختن نوار میخ‌دار', 'hud.civiSayi': 'نوار میخ‌دار', 'rk.civi': 'میخ', 'rk.patlak': 'لاستیک ترکید',
     'trn.obur': 'دیدارهای دیگر', 'trn.kazanan': 'برنده', 'trn.menuVeri': 'دور بعدی: {0} · جایزهٔ قهرمانی {1} ₺',
-    'ev.tirmanis': 'صعود به قلعه', 'ev.tirmanis.alt': 'از یال بالا برو، کنار برج از پرتگاه بپر، قلعه را دور بزن و به نقطهٔ شروع برگرد',
+    'ev.tirmanis': 'صعود به قلعه', 'ev.tirmanis.alt': 'از یال بالا برو، کنار برج از پرتگاه بپر، از وان کهنه با سکوی بزرگ به بالای قلعه برگرد',
     'ev.abali-yolu': 'جاده آبالی', 'ev.abali-yolu.alt': 'از میان روستا تا پیست اسکی: از سکوها بپر، مراقب دیوارهای لاستیکی باش',
     'ev.pist-inisi': 'پرش‌های پیست', 'ev.pist-inisi.alt': 'از قله تا مرکز اسکی: سکوی پرش، دیوار لاستیکی، پرواز فراوان',
     'ev.turist-servisi': 'سرویس گردشگران', 'ev.turist-servisi.alt': 'اسکی‌بازها را از سه‌راهی سوار کن و آرام تا پیست اسکی ببر',
@@ -11869,7 +11879,7 @@ function makeCar(colorHex, isPlayer, name, style, hazir) {
   };
 }
 function placeCar(c, x, z, h) {
-  c.x = x; c.z = z; c.h = h; c.vx = c.vz = c.vy = 0; c.vf = 0; c.y = groundH(x, z);
+  PRK.yRef = 1e9; c.x = x; c.z = z; c.h = h; c.vx = c.vz = c.vy = 0; c.vf = 0; c.y = zeminY(x, z);      // rampa güvertesine konan araç güvertenin üstünde durur
   c.air = false; c.steer = 0; c.water = 0; c.stuck = 0; c.hit = 0;
   c.kalkis = 0; c.devrik = 0; c.devrikA = 0;
   c.safe.x = x; c.safe.z = z; c.safe.h = h;
@@ -11893,13 +11903,34 @@ const SURF_OFF = { grip: 0.7, roll: 1.5, lin: 0.085, vk: 0.7, id: 2 };
 const SURF_SNOW = { grip: 0.58, roll: 1.2, lin: 0.06, vk: 0.72, id: 3 };       // derin kar
 const SURF_SNOWROAD = { grip: 0.72, roll: 0.7, lin: 0.02, vk: 0.82, id: 3 };  // ezilmiş kar (pist yolu)
 const GRAV = 24, CAR_R = 1.05;
+// Patlak lastik (29 Kas 2026; kurucu: "rakiplerin tekerleklerini patlatma vs gibi çekişmeli sıradışı bir yarış olsun"; src/oyun.js CIVI): c.patlak sn sürer,
+// c.patlakYan (+1 sağ, −1 sol) tarafa çeker. Azami hız ×hiz, itiş ×guc, yanal tutuş ×tutus; cek rad/sn sapma, salla yalpa genliği. Teker görünüşü poseCar'da.
+const PATLAK = { hiz: 0.72, guc: 0.7, tutus: 0.78, cek: 0.07, salla: 0.05 };
 // Geçici parkur (25 Kas 2026; src/oyun.js parkurBasla kurar, parkurBitir siler): yarış sürerken kar rampaları araç zeminine eklenir ve parkur koridoru
 // ezilmiş kar sayılır. Haritaya kalıcı öğe değildir. Rampa: { x, z, dx, dz, g0, g1 } başlangıç ortası, gidiş yönü, başta ve ağızda zemin kotu (model eğime yatırılır).
 // Ölçü ve profil tools/blender/kar_rampa.py ile aynı: boy L, genişlik W, ağız yüksekliği H, h(u) = H·(u/L)^us.
 // Rampa çeşitleri (25 Kas 2026; src/oyun.js RTUR): rampa kendi L, W, H, us ve kalkış dikliği vy değerini taşıyabilir; taşımazsa PRK'deki ölçü geçer.
-const PRK = { rampa: [], L: 9, W: 8, H: 2.6, us: 1.9, R: null, koridor: 12, vyEnCok: 18 };
+// Kale rampası (29 Kas 2026; kurucu: "burada bir rampa olsun ve kalenin üstüne kadar çıksın rampadan ama fizik kurallarına uygun heyecanlı"; src/oyun.js KRAMPA):
+// PRK.kopru düz bir güvertedir: { ax, az, ux, uz, L, W, y: Float32Array (her KOPRU_ADIM m'de güverte kotu) }. Araç zemini = arazi ile güvertenin yükseği;
+// ama güverte aracın 3 m'den fazla üstündeyse sayılmaz (PRK.yRef: o an hesaplanan aracın kotu): güvertenin altından geçen araç yukarı ışınlanmaz.
+// Güvertede yüzey asfalttır, iki yanda bariyer vardır (aracı içeri iter, darbe hasar verir); yüksekteyken bina, duvar ve ağaç çarpışması bakılmaz (altta kalırlar).
+const KOPRU_ADIM = 2, _kb = { y: 0, l: 0, u: 0, k: null };
+function kopruBul(x, z) {
+  for (const k of PRK.kopru) {
+    const ox = x - k.ax, oz = z - k.az, u = ox * k.ux + oz * k.uz;
+    if (u < 0 || u > k.L) continue;
+    const l = ox * k.uz - oz * k.ux;
+    if (Math.abs(l) > k.W / 2) continue;
+    const f = u / KOPRU_ADIM, i = Math.min(k.y.length - 2, Math.floor(f)), t = f - i;
+    _kb.y = k.y[i] + (k.y[i + 1] - k.y[i]) * t; _kb.l = l; _kb.u = u; _kb.k = k;
+    return _kb;
+  }
+  return null;
+}
+const PRK = { rampa: [], kopru: [], yRef: 1e9, L: 9, W: 8, H: 2.6, us: 1.9, R: null, koridor: 12, vyEnCok: 18 };
 function prkUst(x, z) {      // rampaların üst yüzeyinin dünya kotu (rampa yoksa −1e9)
   let en = -1e9;
+  if (PRK.kopru.length) { const b = kopruBul(x, z); if (b && b.y < PRK.yRef + 3) en = b.y + 0.05; }
   for (const r of PRK.rampa) {
     const L = r.L || PRK.L, ox = x - r.x, oz = z - r.z, u = ox * r.dx + oz * r.dz;
     if (u < 0 || u > L || Math.abs(ox * r.dz - oz * r.dx) > (r.W || PRK.W) / 2) continue;
@@ -11915,7 +11946,7 @@ function prkVy(x, z) {      // kalkışta düşey hız tavanı: aracın az önce
   }
   return PRK.vyEnCok;
 }
-function zeminY(x, z) { const g = groundH(x, z); return PRK.rampa.length ? Math.max(g, prkUst(x, z)) : g; }      // araç fiziğinin zemini
+function zeminY(x, z) { const g = groundH(x, z); return PRK.rampa.length || PRK.kopru.length ? Math.max(g, prkUst(x, z)) : g; }      // araç fiziğinin zemini
 const _g = { x: 0, z: 0 };
 function gradAt(x, z) {
   const e = 1.3;
@@ -11931,13 +11962,18 @@ function stepCar(c, inp, dt) {
   if (rd && rd.on) { c.onRoad = true; c.roadName = rd.name; c.roadCls = rd.cls; surf = rd.cls <= 6 ? SURF_ASPHALT : KAR ? SURF_SNOWROAD : SURF_DIRT; }
   else if (rockSample(RK.h, c.x, c.z) > 1) surf = SURF_DIRT;
   if (PRK.R && KAR && !c.onRoad && c.ri != null) { const R = PRK.R, i = clamp(c.ri, 0, R.n - 1); if ((c.x - R.x[i]) ** 2 + (c.z - R.z[i]) ** 2 < PRK.koridor * PRK.koridor) surf = SURF_SNOWROAD; }      // parkur: ezilmiş kar
+  PRK.yRef = c.y;
+  const kb = PRK.kopru.length ? kopruBul(c.x, c.z) : null, kopruda = !!kb && Math.abs(c.y - kb.y) < 2.5, kbl = kopruda ? kb.l : 0, kbk = kopruda ? kb.k : null, yuksek = kopruda && kb.y - groundH(c.x, c.z) > 3;      // güvertede (kb paylaşılır: değerler hemen alınır)
+  if (kopruda) { c.onRoad = true; c.roadName = -1; c.roadCls = 4; surf = SURF_ASPHALT; }
+  c.kopruda = kopruda;
   c.surf = surf;
   let vf = c.vx * fx + c.vz * fz, vl = c.vx * rx + c.vz * rz;
   if (c.devrik > 0) { c.devrik -= dt; inp = DEVRIK_INP; if (c.devrik <= 0) { c.devrik = 0; c.kalkis = 0; } }      // devrik: sürücü bir şey yapamaz, araç yan yatmış kayar
   c.brake = inp.brk > 0.1 && vf > 0.8;
   if (c.pedal) { c.pedalCev = inp.thr > 0 && !c.air; c.krank = krankAdim(c.krank || 0, c.pedalCev, vf, dt); }
   if (!c.air) {
-    const vmax = c.vmax * surf.vk * (c.tbAktif ? 1.25 : 1) * (c.ayakta ? 1.2 : 1) * (c.ucHiz > 0 ? 1.25 : 1) * (c.hizKat || 1);      // ucHiz: iki teker ödülü (oyun.js UCT)      // turbo: azami hız %25, itiş 1,9 kat; ayakta pedal: %20; hizKat: hasar (oyun.js YH)
+    const pat = c.patlak > 0;      // patlak lastik (oyun.js CIVI): azami hız ve çekiş düşer, araç patlak tarafa çeker
+    const vmax = (pat ? PATLAK.hiz : 1) * c.vmax * surf.vk * (c.tbAktif ? 1.25 : 1) * (c.ayakta ? 1.2 : 1) * (c.ucHiz > 0 ? 1.25 : 1) * (c.hizKat || 1);      // ucHiz: iki teker ödülü (oyun.js UCT)      // turbo: azami hız %25, itiş 1,9 kat; ayakta pedal: %20; hizKat: hasar (oyun.js YH)
     let acc = 0;
     let guc = c.power * (c.tbAktif ? 1.9 : 1);
     if (c.pedal) {      // pedal: itiş krank açısıyla nabız atar (turda iki basış, en güçlüsü krank yatayken); ayakta 1,55 kat; yük ağırlaştırır
@@ -11945,6 +11981,7 @@ function stepCar(c, inp, dt) {
       guc = c.power * (0.6 + 0.8 * nb * nb) * (c.ayakta ? 1.55 : 1) * (c.ucHiz > 0 ? 1.4 : 1) * (c.yuklu ? c.yukGuc || 0.8 : 1);      // yukGuc: teslimat yükünün ağırlığı (peynir ağır)
     }
     if (c.gucKat) guc *= c.gucKat;      // hasarlı araç zayıf çeker (oyun.js YH)
+    if (pat) guc *= PATLAK.guc;
     if (inp.thr > 0) acc += inp.thr * guc * (vf < 0 ? 1.7 : Math.max(0, 1 - vf / vmax));
     if (inp.brk > 0) acc -= vf > 0.8 ? inp.brk * 18 : inp.brk * 6.5 * Math.max(0, 1 + vf / 13);
     vf += acc * dt;
@@ -11955,7 +11992,8 @@ function stepCar(c, inp, dt) {
     const maxSt = 0.6 / (1 + Math.pow(sp / 14, 1.45));
     c.steer += (inp.steer * maxSt - c.steer) * Math.min(1, dt * 8);
     let om = (vf / 2.7) * Math.tan(c.steer);
-    const latMax = 14.5 * surf.grip * (inp.hb ? 1.3 : 1), lat = Math.abs(om * vf);
+    if (pat) { c.patlakFaz = (c.patlakFaz || 0) + dt * (4 + sp * 0.35); om += (c.patlakYan * PATLAK.cek + Math.sin(c.patlakFaz) * PATLAK.salla) * Math.min(1, sp / 18); }      // jant üstünde: tek yana çeker, lastik döndükçe yalpalar
+    const latMax = 14.5 * surf.grip * (inp.hb ? 1.3 : 1) * (pat ? PATLAK.tutus : 1), lat = Math.abs(om * vf);
     if (lat > latMax) om *= latMax / lat;
     if (c.ucTeker && !inp.hb) { const sn = c.esik * UC.sinir, l2 = Math.abs(om * vf); if (l2 > sn) om *= sn / l2; }
     if (inp.hb && sp > 6) om *= 1.35;
@@ -11995,6 +12033,7 @@ function stepCar(c, inp, dt) {
     c.steer += (0 - c.steer) * Math.min(1, dt * 4);
   }
   c.slip = Math.abs(vl);
+  if (c.patlak > 0) c.patlak = Math.max(0, c.patlak - dt);
   c.x += c.vx * dt; c.z += c.vz * dt;
   if (c.x < XMIN + 4) { c.x = XMIN + 4; c.vx = Math.abs(c.vx) * 0.3; }
   if (c.x > XMAX - 4) { c.x = XMAX - 4; c.vx = -Math.abs(c.vx) * 0.3; }
@@ -12002,7 +12041,7 @@ function stepCar(c, inp, dt) {
   if (c.z > ZMAX - 4) { c.z = ZMAX - 4; c.vz = -Math.abs(c.vz) * 0.3; }
   // bina ve sur çarpışması: ön ve arka iki daire
   const nfx = Math.sin(c.h), nfz = Math.cos(c.h);
-  for (let part = 0; part < 2; part++) {
+  for (let part = 0; part < 2 && !yuksek; part++) {      // güvertede yüksekteyken alttaki bina ve duvar çarpmaz
     const o = part ? -1.25 : 1.25;
     let px = c.x + nfx * o, pz = c.z + nfz * o;
     const cell = gridCell(WG, px, pz);
@@ -12024,7 +12063,19 @@ function stepCar(c, inp, dt) {
       }
     }
   }
-  kirikCarp(c, nfx, nfz);      // çit ve direk: çarpınca devrilir (src/kirik.js)
+  if (!yuksek) kirikCarp(c, nfx, nfz);      // çit ve direk: çarpınca devrilir (src/kirik.js)
+  if (kopruda) {      // güverte bariyeri: araç içeri itilir, dışa doğru hız sekerek söner; darbe hasar verir (oyun.js YH)
+    const sin = kbk.W / 2 - 1.1, s = Math.sign(kbl), pen = Math.abs(kbl) - sin;
+    if (pen > 0) {
+      const nx = kbk.uz * s, nz = -kbk.ux * s, vn = c.vx * nx + c.vz * nz;
+      c.x -= nx * pen; c.z -= nz * pen;
+      if (vn > 0) { const sur = 1 - Math.min(0.02, 0.0015 + vn * 0.003); c.vx -= nx * vn * 1.3; c.vz -= nz * vn * 1.3; c.vx *= sur; c.vz *= sur; if (vn > c.hit) c.hit = vn; }      // sürtünme darbeyle artar (sürtünerek giden araç saniyede ~%15 yavaşlar)
+      // bariyere sürten araç güverte yönüne döner (ölçüldü: burnu bariyere dönük kalınca lastik tutuşu ileri hızı da öldürüyor, araç 0,8 sn'de 107'den 12 km/sa'e
+      // düşüp bariyere yapışıyordu)
+      const yon = Math.atan2(kbk.ux, kbk.uz), fark = wrapAngle(yon - c.h), hedef = Math.abs(fark) < Math.PI / 2 ? fark : wrapAngle(fark + Math.PI);
+      c.h += clamp(hedef, -1, 1) * Math.min(1, dt * 9);
+    }
+  }
   // düşey hareket: tepe ve uçurumda havalanma (zemin: arazi + geçici rampa)
   const gy = zeminY(c.x, c.z);
   if (c.air) {
@@ -12048,6 +12099,7 @@ function stepCar(c, inp, dt) {
 
 function poseCar(c, dt) {
   const fx = Math.sin(c.h), fz = Math.cos(c.h);
+  PRK.yRef = c.y;
   let tp = c.pitch, tr = c.roll;
   if (!c.air) {
     const hf = zeminY(c.x + fx * 1.4, c.z + fz * 1.4), hb = zeminY(c.x - fx * 1.4, c.z - fz * 1.4);
@@ -12075,7 +12127,10 @@ function poseCar(c, dt) {
   for (const w of c.wheels) {
     w.spin.rotation.x += (c.vf * dt) / (w.r || 0.34);
     if (w.front) w.pivot.rotation.y = -c.steer * 1.4;
+    const bas = c.patlak > 0 && (-Math.sign(w.pivot.position.x) || 1) === c.patlakYan && !!w.front === !!c.patlakOn ? 0.6 : 1;      // patlak teker basık (yerel +x sol: sağ tekerin x'i eksi)
+    if (w.basik !== bas) { w.basik = bas; w.pivot.scale.set(1, bas, bas === 1 ? 1 : 1.08); }
   }
+  if (c.patlak > 0) { const ek = (c.patlakYan || 1) * 0.05 + Math.sin(c.patlakFaz || 0) * 0.012; c.mesh.rotation.z += ek; c.mesh.position.y -= 0.08; }      // basık teker tarafına yatar
   c.tail.emissiveIntensity = c.brake ? 2.6 : 0.45;
 }
 
@@ -12725,6 +12780,10 @@ function collideCars(cars) {
       A.vx -= nx * j; A.vz -= nz * j; B.vx += nx * j; B.vz += nz * j;
       const kat = A.isPlayer || B.isPlayer ? 0.7 : 0.35;      // iki rakip arası temas yarı hasar: araba boyunda çarpışmayla rakipler birbirine daha sık değiyor (Pist Atlayışı'nda rampa inişinde iki rakip birden kaza yapıyordu)
       if (-rv > 3) { A.hit = Math.max(A.hit, -rv * kat); B.hit = Math.max(B.hit, -rv * kat); }
+      if (-rv > 4) for (const [X, Y, s] of [[A, B, 1], [B, A, -1]]) {      // yan darbe (29 Kas 2026; oyun.js CIVI): darbe vurulanın yanına dikse o yandaki lastik patlayabilir
+        const fx = Math.sin(X.h), fz = Math.cos(X.h), yan = (nx * -fz + nz * fx) * s;      // darbe yönünün vurulanın sağ eksenine izdüşümü (+: sağdan)
+        if (Math.abs(yan) > 0.6 && !(X.yanDarbe && X.yanDarbe.v > -rv)) X.yanDarbe = { v: -rv, yan: Math.sign(yan), on: (Y.x - X.x) * fx + (Y.z - X.z) * fz > 0, kim: Y };
+      }
     }
   }
 }
@@ -15356,6 +15415,17 @@ function cokKur(o) {
     const pts = [], kes = Math.max(4, e - 8);      // sırtın son 32 m'si yerine kenara çapraz koşu
     for (let i = 0; i <= kes; i++) pts.push({ x: R.x[i], z: R.z[i] });
     pts.push(nk(-18, kenar * 0.25), nk(-6, kenar * 0.7), nk(4, kenar + 4), nk(16, kenar + 40), nk(24, kenar + 85));      // kenar, boşluk, iniş düzlüğü
+    if (kisa === 'rampa') {      // arabanın rampalı rotası (KRAMPA): inişten düzlükte güneye, firketeyle kuzeye, rampayla kalenin tepesine
+      const k = kaleRampaYer(); if (!k) return null;
+      const inis = pts[pts.length - 1], zH = k.az + KRAMPA.yaklas, r = KRAMPA.firkete, cx = k.ax + r;
+      const yasak = (x, z) => x > k.ax - 30 && x < k.ax + 24 && z > 60 && z < zH + 8;      // rampa ve yaklaşma düzlüğü: düzlükteki koşu doğusundan iner
+      const yol = araziYol(inis.x, inis.z, cx + r, zH - 14, yasak);
+      if (!yol) return null;
+      for (const q of yol) pts.push(q);
+      for (let a = 0; a <= 12; a++) { const t = (Math.PI * a) / 12; pts.push({ x: cx + r * Math.cos(t), z: zH + r * Math.sin(t) }); }      // firkete: doğudan güneyi dolanıp batıya; çıkışta yön kuzey
+      pts.push({ x: k.ax, z: k.az }, { x: k.ax, z: k.az - k.L }, { x: k.ax, z: k.az - k.L - KRAMPA.bitis });      // yaklaşma düzlüğü, rampa, tepede bitiş çizgisi
+      return pts;
+    }
     if (kisa) {
       pts.pop(); pts.pop(); pts.push(nk(2, kenar + 26));      // üç teker yavaş çıkar, dibe yakın iner: düşüş bölgesinden sonra hemen batıya (araba kolu 40–85 m açığa gider)
       const d0x = R.x[3] - R.x[0], d0z = R.z[3] - R.z[0], D = Math.hypot(d0x, d0z) || 1, ax = d0x / D, az = d0z / D, hedef = { x: R.x[0] - ax * 34, z: R.z[0] - az * 34 }, bas = nk(-14, kenar + 44);
@@ -15408,6 +15478,70 @@ function cokKur(o) {
     return yum;
   }
   function kaleKisa(ev) { if (ev.Rkisa === undefined) { const k = kaleDongu(ev.Rcik, true); ev.Rkisa = k ? prepRoute(k, true) : null; } return ev.Rkisa; }
+  // Kale rampası (29 Kas 2026; kurucu, turnuva finalinde güney uçurumunun önünde: "burada bir rampa olsun ve kalenin üstüne kadar çıksın rampadan ama fizik
+  // kurallarına uygun heyecanlı"). Arabayla Kale Tırmanışı ve turnuva artık: sırta tırman (829 m), burcun yanında güney uçurumundan atla (78 m), Eski Van
+  // düzlüğünde güneye koş (araziYol: duvar ve ağaçtan uzak), firketeyle kuzeye dön, KRAMPA.yaklas m düzlükte hızlan, çelik rampayla uçurumun dibinden kalenin
+  // tepe düzlüğüne çık (~90 m yükseliş); bitiş çizgisi rampanın ağzında, kalenin üstünde (kurucunun eski isteği: atlayıştan sonra yarış sürsün, "tekrar kaleye
+  // gelinmeli"). Rampa kurulamazsa eski 4,1 km'lik döngü (ev.R) kalır. Üç tekerler eski kısa döngüde kalır (pedalla 90 m'lik rampa dakikalar sürerdi).
+  // Rampa yarış donanımıdır: yalnız yarış sürerken görünür ve araç zeminine eklenir (src/arac.js PRK.kopru, kopruBul); haritaya kalıcı öğe değildir.
+  // Fizik: güverte eğimi ayakta 0'dan KRAMPA.egim'e gir m'de çıkar, ağıza cik m kala 0'a iner, son duz m düz (kırılma yok: tepede araç havalanmaz;
+  // 34 m/sn'de tepe eğrisinin merkezkaç ivmesi ~10 m/sn², yerçekimi 24). En dik %25 (14°): eğim ivmesi 2,3 m/sn², yarış arabası hızını korur.
+  // Ayaklar KRAMPA.ayak m'de bir (kafes, tools/blender/kale_rampa.py), güvertenin altından ~2,5 m aşağı yere iner.
+  const KRAMPA = { x: 85, egim: 0.25, gir: 45, cik: 28, duz: 5, W: 10, yaklas: 140, firkete: 30, bitis: 5, hiz: 34, ayak: 20, yer: undefined, kok: null };
+  function kaleRampaYer() {      // güverte (src/arac.js kopru): ayağı güneyde, ağzı tepe düzlüğünün güney kenarında; kuzeye (−z) çıkar
+    if (KRAMPA.yer !== undefined) return KRAMPA.yer;
+    const x = KRAMPA.x, hp = groundH(x, 60);
+    let ze = -1; for (let z = 60; z < 160; z += 0.5) if (groundH(x, z) < hp - 6) { ze = z; break; }      // tepe düzlüğünün güney kenarı (6 m düşüş)
+    if (ze < 0 || hp < 60) return (KRAMPA.yer = null);
+    const zu = ze - 2.5;      // güverte ağzı: kenarın 2,5 m içi
+    let yTop = -1e9; for (let z = zu; z <= ze; z += 0.5) yTop = Math.max(yTop, groundH(x, z)); yTop += 0.06;
+    const Fl = KRAMPA.duz + (ze - zu);
+    let L = 400, gA = 0;
+    for (let k = 0; k < 5; k++) { gA = groundH(x, zu + L); L = (yTop - gA) / KRAMPA.egim + Fl + (KRAMPA.gir + KRAMPA.cik) / 2; }
+    const n = Math.ceil(L / KOPRU_ADIM) + 2, y = new Float32Array(n), u1 = L - Fl, u0 = u1 - KRAMPA.cik, az = zu + L;
+    const egim = (u) => (u < KRAMPA.gir ? (KRAMPA.egim * u) / KRAMPA.gir : u < u0 ? KRAMPA.egim : u < u1 ? (KRAMPA.egim * (u1 - u)) / KRAMPA.cik : 0);
+    y[0] = gA; for (let i = 1; i < n; i++) y[i] = y[i - 1] + egim((i - 0.5) * KOPRU_ADIM) * KOPRU_ADIM;
+    const ui = Math.round(u1 / KOPRU_ADIM), olc = (yTop - gA) / (y[ui] - gA || 1);
+    for (let i = 0; i < n; i++) y[i] = Math.max(gA + (Math.min(y[i], y[ui]) - gA) * olc, i * KOPRU_ADIM < u1 ? groundH(x, az - i * KOPRU_ADIM) + 0.03 : -1e9);
+    return (KRAMPA.yer = { ax: x, az, ux: 0, uz: -1, L, W: KRAMPA.W, y, ze, yTop, gA });
+  }
+  function kaleRampali(ev) {      // arabanın rampalı kale rotası: ilk kullanımda kurulur (ağaçlar ve direkler o zaman yerinde); kurulamazsa null
+    if (ev.Rr === undefined) {
+      const d = ev.Rcik ? kaleDongu(ev.Rcik, 'rampa') : null;
+      ev.Rr = d ? prepRoute(d, false) : null;
+      const k = KRAMPA.yer;
+      if (ev.Rr && k) for (let i = 0; i < ev.Rr.n; i++) { const u = (ev.Rr.x[i] - k.ax) * k.ux + (ev.Rr.z[i] - k.az) * k.uz; if (u > -KRAMPA.yaklas * 0.6 && u < k.L + 2 && Math.abs(ev.Rr.x[i] - k.ax) < 3) ev.Rr.v[i] = Math.max(ev.Rr.v[i], u > 0 ? KRAMPA.hiz : 28); }      // düz çelik güverte ve yaklaşma: rakip toprak hız sınırında (21 m/sn) kalmaz
+    }
+    return ev.Rr;
+  }
+  function kaleRampaGoster() {      // rampa modelini güverte boyunca dizer (bölge başına bir kez; yarış bitince gizlenir)
+    const k = KRAMPA.yer; if (!k || !YD.kaleRampa) return;
+    if (!KRAMPA.kok) {
+      const yerAl = (u) => { const f = clamp(u / KOPRU_ADIM, 0, k.y.length - 1.001), i = Math.floor(f); return k.y[i] + (k.y[i + 1] - k.y[i]) * (f - i); };
+      const deste = [], ayak = [], kat = [], DL = 10, KB = 6, yaw = Math.atan2(k.ux, k.uz), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), v = new THREE.Vector3(), o = new THREE.Vector3();
+      for (let u = 0; u < k.L - 0.01; u += DL) {
+        const u2 = Math.min(k.L, u + DL), y0 = yerAl(u), y1 = yerAl(u2);
+        e.set(Math.atan2(y0 - y1, u2 - u), yaw, 0); deste.push(new THREE.Matrix4().compose(v.set(k.ax + k.ux * u, y0, k.az + k.uz * u), q.setFromEuler(e), o.set(1, 1, Math.hypot(u2 - u, y1 - y0) / DL)));
+      }
+      for (let u = KRAMPA.ayak * 0.8; u < k.L - 4; u += KRAMPA.ayak) {
+        const x = k.ax + k.ux * u, z = k.az + k.uz * u, ust = yerAl(u) - 1.85, g = Math.min(groundH(x - k.uz * 4, z + k.ux * 4), groundH(x + k.uz * 4, z - k.ux * 4)), H = ust - 0.7 - g;
+        if (H < 1.5) continue;
+        e.set(0, yaw, 0); q.setFromEuler(e);
+        ayak.push(new THREE.Matrix4().compose(v.set(x, ust, z), q, o.set(1, 1, 1)), new THREE.Matrix4().compose(v.set(x, g, z), q, o.set(1, 1, 1)));      // başlık ve taban
+        const nb = Math.max(1, Math.round(H / KB)), sy = H / (KB * nb);
+        for (let b = 0; b < nb; b++) kat.push(new THREE.Matrix4().compose(v.set(x, g + b * KB * sy, z), q, o.set(1, sy, 1)));
+      }
+      const kok = new THREE.Group(), dizi = (ad, liste) => {
+        const p = YD.kaleRampa.getObjectByName(ad); if (!p || !liste.length) return;
+        p.updateMatrixWorld(true);
+        p.traverse((m) => { if (!m.isMesh) return; const im = new THREE.InstancedMesh(m.geometry, m.material, liste.length); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; liste.forEach((L, i) => im.setMatrixAt(i, m4.multiplyMatrices(L, m.matrixWorld))); kok.add(im); });
+      };
+      dizi('deste', deste); dizi('kule', kat);
+      dizi('baslik', ayak.filter((_, i) => i % 2 === 0)); dizi('taban', ayak.filter((_, i) => i % 2 === 1));
+      scene.add(kok); KRAMPA.kok = kok;
+    }
+    KRAMPA.kok.visible = true;
+  }
   // Kayak parkuru: üst telesiyejin tepesinden alt istasyona, hatların yanından. Kapılar sağa sola dizilir.
   function skiCourse(genlik = 10, aralik = 110) {      // genlik: kapıların sağa sola açılması (m); aralik: iki kapı arası (m). Pist Atlayışı daha geniş S'lerle kullanır
     const piste = D.piste ? pairs(D.piste) : null;
@@ -15924,7 +16058,7 @@ function cokKur(o) {
   // Servis ve şehir yarışı araba ister, kayak araç istemez; yük işi bisiklet ya da motorla yapılır. En iyi süre sınıfa göre tutulur (araba kaydı eski anahtarda).
   const yarisMi = (ev) => !ev.ozel && !ev.arac && !ev.sehir, aracsiz = (ev) => yarisMi(ev) || ev.ozel === 'kayak';      // aracsiz: araba sahibi olmadan da başlar
   const sinifSec = (ev) => (!yarisMi(ev) ? 'car' : owns(G.aracSecim) ? G.aracSecim : owns('car') ? 'car' : bestCargo());
-  const bestAd = (ev, sn) => 'best.' + ev.id + (sn === 'car' ? '' : '.' + sn) + (ev.dongu ? '.d' : '') + (sn !== 'car' && sinifRota(ev, sn) ? '.k' : '');      // .d: kale döngüsü (eski sırt rotasının rekoru yeni rotada geçilemez)      // .k: kısa rota (KISA)
+  const bestAd = (ev, sn) => 'best.' + ev.id + (sn === 'car' ? '' : '.' + sn) + (ev.dongu ? (sn === 'car' ? '.r' : '.d') : '') + (sn !== 'car' && sinifRota(ev, sn) ? '.k' : '');      // .d: kale döngüsü (eski sırt rotasının rekoru yeni rotada geçilemez); .r: arabayla rampalı kale rotası (29 Kas 2026, KRAMPA)      // .k: kısa rota (KISA)
   const enIyi = (ev, sn) => { sn = sn || sinifSec(ev); return sn === 'car' ? ev.best : store.get(bestAd(ev, sn), null); };
   // Yavaş sınıfta kısa yarış (25 Kas 2026; kurucu: "tutarsızlıkları, sıkıcılığa neden olan hataları gider"). Rotalar araba için kurulmuş; otomatik sürüşle
   // ölçüldü: Kale Turu araba 2:43, motorlu üç teker 5:40, pedallı üç teker 10:45; İskele 2:11 / 4:20 / 7:55; Eski Van (2 tur) araba 3:37, üç tekerle 15 dk'yı
@@ -15944,7 +16078,8 @@ function cokKur(o) {
     return K;
   }
   const yarisUzunluk = (ev, sn) => {
-    if (ev.Rcik && sn !== 'car') { const k = kaleKisa(ev); return (k || ev.Rcik).L; }      // kale döngüsü üç tekerle kısa (27 Kas 2026: menü 4,1 km yazıyordu)
+    if (ev.Rcik && sn !== 'car') { const k = kaleKisa(ev); return (k || ev.Rcik).L; }
+    if (ev.Rcik) { const k = kaleRampali(ev); if (k) return k.L; }      // arabayla rampalı kale rotası      // kale döngüsü üç tekerle kısa (27 Kas 2026: menü 4,1 km yazıyordu)
     const K = sinifRota(ev, sn); if (K) return K.L;
     const L = (ev.R ? ev.R.L : ev.len) * ev.laps, v = KISA.hiz[sn];
     if (!ev.R && v && yarisMi(ev) && !ev.solo && !ev.turnuva && !ev.parkur && !ev.tanitim) return Math.min(L, Math.max(KISA.enAz, KISA.sure * v));      // bölgesi yüklenmemiş yarışın kısa rotası (sinifRota'nın uzunluğu)
@@ -16002,7 +16137,7 @@ function cokKur(o) {
   async function build() {
     for (const ev of EVENTS) {
       const src = REGIONS[ev.bolge].data().routes.find((r) => r.id === (ev.rota || ev.id));
-      ev.len = src && !ev.parkur ? src.len : ev.len || 820; ev.loop = src ? src.loop : false; ev.best = store.get('best.' + ev.id + (ev.dongu ? '.d' : ''), null);      // parkur kendi yolunu kurar (skiCourse); bölge yüklenene kadar ev.len
+      ev.len = src && !ev.parkur ? src.len : ev.len || 820; ev.loop = src ? src.loop : false; ev.best = store.get('best.' + ev.id + (ev.dongu ? '.r' : ''), null);      // parkur kendi yolunu kurar (skiCourse); bölge yüklenene kadar ev.len
     }
     await say(T('yuk.doku'));
     await loadTextures(maxAniso);
@@ -16224,7 +16359,7 @@ function cokKur(o) {
         const src = D.routes.find((r) => r.id === (ev.rota || ev.id));
         ev.R = prepRoute(ev.ozel === 'kayak' ? skiCourse() : ev.parkur ? skiCourse(PARKUR.genlik, PARKUR.aralik) : src ? pairs(src.p) : ridgePath(), ev.loop); ev.len = ev.R.L;
         if (ev.R.loop && !ev.ozel) { const k = duzBaslangic(ev.R); if (k > 0) { ev.R = prepRoute(rotaKaydir(ev.R, k), true); ev.len = ev.R.L; } }      // döngü yarış düz yerden başlar (Eski Van)
-        if (ev.dongu) { ev.Rcik = ev.R; const d = kaleDongu(ev.R); ev.Rkisa = undefined; if (d) { ev.R = prepRoute(d, true); ev.len = ev.R.L; } }      // Rkisa ilk kullanımda kurulur (kaleKisa): ağaçlar ve direkler o zaman yerinde      // Kale Tırmanışı ve turnuva: sırt + uçurum + dönüş (kaleDongu); Rcik: yalnız sırt
+        if (ev.dongu) { ev.Rcik = ev.R; const d = kaleDongu(ev.R); ev.Rkisa = undefined; ev.Rr = undefined; if (d) { ev.R = prepRoute(d, true); ev.len = ev.R.L; } }      // Rkisa ilk kullanımda kurulur (kaleKisa): ağaçlar ve direkler o zaman yerinde      // Kale Tırmanışı ve turnuva: sırt + uçurum + dönüş (kaleDongu); Rcik: yalnız sırt
         if (ev.parkur) for (let i = 0; i < ev.R.n; i++) ev.R.v[i] = Math.min(PARKUR.hiz, ev.R.v[i] * 1.6);      // ezilmiş pist: rakip derin kardaki kadar yavaşlamaz
       }
       castle = Rg.castle ? buildCastle(world, routeNear) : null;
@@ -16240,7 +16375,7 @@ function cokKur(o) {
       if (CIM) { terrTex.push(CIM.doku); CIM.kalite(AYAR.kalite); }
       waterTex = buildWater(world, renderer);
       if (DAG.hazir) { buildDag(UZAK.sahne, waterTex); DAG.U.uKarSin.value = Rg.karSin || 2450; }
-      evMarkers = []; cats = []; YH.n.length = 0; YH.bos.length = 0; for (const k in YD.cache) { scene.remove(YD.cache[k].kok); for (const m of YD.cache[k].kok.children) m.dispose(); } YD.cache = {}; YD.acik = null; for (const k in PARKUR.kok) scene.remove(PARKUR.kok[k]); PARKUR.kok = {}; PARKUR.cache = {}; YOLR.cache = {}; lizTemizle(); PRK.rampa = []; PRK.R = null;      // eski bölgenin ışıkları dünyayla birlikte silindi; bariyerlerin çarpışma kaydı kirikSifirla ile gitti
+      evMarkers = []; cats = []; YH.n.length = 0; YH.bos.length = 0; for (const k in YD.cache) { scene.remove(YD.cache[k].kok); for (const m of YD.cache[k].kok.children) m.dispose(); } YD.cache = {}; YD.acik = null; for (const k in PARKUR.kok) scene.remove(PARKUR.kok[k]); PARKUR.kok = {}; PARKUR.cache = {}; YOLR.cache = {}; lizTemizle(); PRK.rampa = []; PRK.R = null; PRK.kopru = []; if (KRAMPA.kok) { scene.remove(KRAMPA.kok); KRAMPA.kok = null; } KRAMPA.yer = undefined;      // eski bölgenin ışıkları dünyayla birlikte silindi; bariyerlerin çarpışma kaydı kirikSifirla ile gitti
       buildMarkers();
       if (id === 'van') buildCats();
       updateCatHud();
@@ -16579,6 +16714,7 @@ function cokKur(o) {
     { const ol = (v) => (Math.abs(v || 0) > 0.15 ? v : 0); PAD.nx = ol(gp.axes[2]); PAD.ny = ol(gp.axes[3]) + ol(gp.axes[1]); }      // ejderha nişanı: sağ çubuk her yöne, sol çubuk yukarı-aşağı
     PAD.thr = val(7); PAD.brk = val(6); PAD.hb = val(0) > 0.5; PAD.turbo = val(2) > 0.5 || val(5) > 0.5; PAD.yuz = val(4) > 0.5;      // LB basılı: yüz kamerası
     const a = hit(0), b = hit(1), y = hit(3), st = hit(9);
+    if (hit(13)) civiOyuncu();      // yön tuşu aşağı: çivili şerit bırak (CIVI)
     if (a || st) initAudio();
     if (GIRIS && (a || b || st)) { girisBitir(); return; }
     if (G.state === 'talk') { if (a) nextLine(); return; }
@@ -16604,7 +16740,8 @@ function cokKur(o) {
       else if (e.code === 'Escape' && G.state === 'menu' && G.resume) resume();
       return;
     }
-    if (e.code === 'KeyR') respawn();
+    if (e.code === 'KeyE') civiOyuncu();      // çivili şerit bırak (CIVI)
+    else if (e.code === 'KeyR') respawn();
     else if (e.code === 'KeyC') cycleCam();
     else if (e.code === 'Escape' || e.code === 'KeyM') showMenu(true);
     else if (e.code === 'KeyN') toggleMute();
@@ -16639,6 +16776,7 @@ function cokKur(o) {
     el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
     el.addEventListener('contextmenu', (e) => e.preventDefault());
   }
+  { const b = $('dokun-civi'); b.addEventListener('pointerdown', (e) => { e.preventDefault(); initAudio(); civiOyuncu(); b.classList.add('basili'); setTimeout(() => b.classList.remove('basili'), 140); }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }      // çivili şerit (CIVI)
   { const z = $('dokun-zil'); z.addEventListener('pointerdown', (e) => { e.preventDefault(); initAudio(); zilCal(); z.classList.add('basili'); setTimeout(() => z.classList.remove('basili'), 140); }); z.addEventListener('contextmenu', (e) => e.preventDefault()); }
   function toggleMute() {
     G.muted = !G.muted;
@@ -16749,7 +16887,9 @@ function cokKur(o) {
   // finalde ~%2,5 hızlı (nitroyu iyi kullanan geçer). Ölçüm (artı: oyuncu önde): araba +6..+14 / +2..+6 / −5 sn (tur 169 sn); motorlu +1..+8 (0,88) /
   // +1..+6 / −7 (1,04) sn (210 sn); pedallı +31 / +13 / −10 sn (493 sn). Lastik bant (rakipHirs band ≥ 0,93) finalde farkı sınırlar. Durum G.tur, kaydı 'turnuva' anahtarında:
   // { sinif, tur (0-2), rakip: [üç turdaki rakibin sırası], obur: [tur başına öbür eşleşmeler: [a, b, kazanan]], bitti }.
-  const TURNUVA = { odul: [0, 200, 600, 2000], hiz: { car: [0.84, 0.93, 0.95], motor: [0.86, 0.97, 1.03], trike: [0.925, 0.96, 1.04] }      /* pedallı 27 Kas'ta hızlandı; ölçüm: +28 / −0,5 / −8 sn (0,915 / 0,975 / 1,04) */, ad: (i) => TA('trn.adlar')[i] };
+  // 29 Kas 2026: araba rampalı kale rotasında (KRAMPA, 2,05 km, tur ~100 sn) [0,84, 0,93, 0,95] → [0,84, 0,91, 0,97]. Ölçüm (otomatik sürüş, nitrosuz, çividen
+  // kaçmaz): çeyrek +6,5 sn; yarı final 0..+2,3 sn; finalde Tuşba iki çivili şerit döker, oyuncu ikisine de basar ve ~2,5 sn geride kalır (şeritten kaçan kazanabilir).
+  const TURNUVA = { odul: [0, 200, 600, 2000], hiz: { car: [0.84, 0.91, 0.97], motor: [0.86, 0.97, 1.03], trike: [0.925, 0.96, 1.04] }      /* pedallı 27 Kas'ta hızlandı; ölçüm: +28 / −0,5 / −8 sn (0,915 / 0,975 / 1,04) */, ad: (i) => TA('trn.adlar')[i] };
   function turnuvaKur(sn) {
     let t = (Date.now() % 2147483647) || 1; const rs = () => (t = (t * 48271) % 2147483647) / 2147483647;
     // Tanınır rakipler (RKIM): çeyrek final Edremit ya da Gevaş (kendi arabaları), yarı final Erek (1), final Tuşba (0). Öbür eşleşmeler kurada.
@@ -16797,8 +16937,11 @@ function cokKur(o) {
       c.hirs = tur ? 0.5 + 0.25 * tur.tur : [0.55, 0.75, 0.9, 1][k % 4];
       if (c.kimlik) c.hirs = Math.max(c.hirs, c.kimlik === 'gecFren' ? 1 : 0.9);      // tanınır rakipler en hırslı iki rakip
       c.hamle = 0; c.hamleTip = null; c.hamleSay = 0; c.virajT = 0;
+      c.patlak = 0; c.yanDarbe = null; c.civiKac = 0; c.civiBekle = 8; c.civi = c.isPlayer || !r.ev.dongu ? 0 : tur ? [1, 1, 2][tur.tur] || 1 : c.hirs >= 0.75 ? 1 : 0;      // çivili şerit (CIVI; yalnız kale yarışlarında)
     });
+    r.say.civi = 0; r.say.patlak = 0; r.say.patlattin = 0;
     yhNitroDiz(r.R);
+    civiDiz(r);
   }
   function yhNitroDiz(R) {      // rotanın hızlı (düz) bölümlerine, yaklaşık YH.nitroAra metrede bir; sağlı sollu
     yhNitroSil();
@@ -16814,6 +16957,153 @@ function cokKur(o) {
     }
   }
   function yhNitroSil() { for (const n of YH.n) { n.mesh.visible = false; YH.bos.push(n.mesh); } YH.n.length = 0; }
+  // ---- Çivili şerit ve lastik patlatma (29 Kas 2026; kurucu: "ayrıca rakiplerin tekerleklerini patlatma vs gibi çekişmeli sıradışı bir yarış olsun").
+  // Rotada yaklaşık CIVI.ara m'de bir toplanacak çivili şerit (turuncu ışık sütunu, içinde dönen katlı şerit; model tools/blender/civi_serit.py). Oyuncu en çok
+  // CIVI.enCok taşır; E (oyun kolunda yön tuşu aşağı, telefonda çivi düğmesi) şeridi aracın CIVI.geri m arkasına yola enine açar. Şerit CIVI.omur sn yerde
+  // kalır; üstünden geçen her aracın o tekerinin lastiği patlar (bırakan da: 1,5 sn sonra). Patlak (src/arac.js PATLAK): azami hız ×0,72, çekiş ×0,7, araç
+  // patlak yana çeker ve yalpalar, jantta kıvılcım. Rakibin lastiği CIVI.rakipSure, oyuncununki CIVI.oyuncuSure sn patlak kalır (sonra yarış sürsün diye
+  // lastik yenilenmiş sayılır). Rakipler de çivi taşır (turnuvada turlara göre 1, 1, 2; öbür yarışlarda hırslı olanlar 1; kutuları yalnız oyuncu toplar) ve
+  // oyuncu CIVI.rakipYakin–45 m arkalarında, aynı hizadayken bırakır (aralarında en az CIVI.rakipAra sn; oyuncu şeridi görüp kaçabilsin); öndeki şeridi hırsları oranında görüp yana kaçarlar. Yandan sert vuruş (src/arac.js collideCars yanDarbe; yanal göreli hız
+  // ≥ CIVI.yanEsik, oyuncuya ≥ CIVI.yanEsikOyuncu) vurulanın o yandaki lastiğini patlatır. Rakip patlayınca oyuncuya nitro ve puan.
+  // Yalnız kale yarışlarında açık (CIVI.acik; ev.dongu: Kale Tırmanışı ve turnuva): şehir ve öbür yarışların dengesi ve sınamaları değişmesin.
+  // Şerit ve kutu yarış donanımıdır: yalnız yarışta görünür, haritaya kalıcı öğe eklenmez.
+  const CIVI = { acik: false, ara: 480, toplaYari: 2.8, enCok: 2, omur: 22, en: 4.6, derin: 0.45, geri: 4.2, oyuncuSure: 5, rakipSure: 7.5, yanEsik: 7, yanEsikOyuncu: 9.5, gorus: 34, rakipYakin: 15, rakipAra: 15, odulNitro: 0.3, odulPuan: 250, n: [], s: [], stok: 0, sesT: 0 };
+  function civiYer(x, z) { PRK.yRef = 1e9; return zeminY(x, z); }      // kutu ve şerit güvertede de durur
+  function civiDiz(r) {      // toplanacak şeritler: düz ve düz zeminli yerlere, nitro noktalarından uzak
+    civiSil(); CIVI.stok = 0; CIVI.acik = !!r.ev.dongu && !r.ev.ozel && cars.length > 1; civiHud();      // yalnız rakipli kale yarışında (turnuva; Kale Tırmanışı tek başına): öbür yarışların dengesi değişmesin
+    const R = r.R; if (!CIVI.acik || R.L < 600) return;
+    const adet = clamp(Math.round(R.L / CIVI.ara), 1, 6);
+    for (let k = 0; k < adet; k++) {
+      let s = ((k + 0.55) * R.L) / adet, yer = null;
+      for (let d = 0; d <= 240 && !yer; d += 20) {
+        const q = clamp(s + d, 120, R.L - 60), p = routePoint(R, q), x = p.x, z = p.z, g = civiYer(x, z);
+        const duz = Math.abs(civiYer(x + p.dx * 12, z + p.dz * 12) - g) < 4.5 && Math.abs(civiYer(x - p.dx * 12, z - p.dz * 12) - g) < 4.5;      // uçurum ve atlayış yeri değil
+        if (duz && !YH.n.some((n) => (n.x - x) ** 2 + (n.z - z) ** 2 < 40 * 40)) yer = { x, z, g };
+      }
+      if (!yer) continue;
+      const m = beam(0.9, 3.2, LIN('#ff5a14'), 0.26, world); m.position.set(yer.x, yer.g - 0.2, yer.z); m.visible = true;
+      CIVI.n.push({ x: yer.x, z: yer.z, y: yer.g, mesh: m, kutu: null, t: 0 });
+    }
+  }
+  function civiSil() {
+    for (const n of CIVI.n) { world.remove(n.mesh); n.mesh.geometry.dispose(); if (n.kutu) scene.remove(n.kutu); }
+    for (const q of CIVI.s) scene.remove(q.mesh);
+    CIVI.n.length = 0; CIVI.s.length = 0;
+  }
+  function civiModel(ad) {      // model inmediyse sarı-siyah kutu
+    const p = YD.civi && YD.civi.getObjectByName(ad);
+    if (p) { const g = p.clone(true); g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); return g; }
+    const g = new THREE.Mesh(new THREE.BoxGeometry(ad === 'serit' ? CIVI.en : 0.9, 0.12, ad === 'serit' ? CIVI.derin : 0.45), new THREE.MeshStandardMaterial({ color: 0xf5c010 }));
+    g.position.y = 0.06; const k = new THREE.Group(); k.add(g); return k;
+  }
+  function civiBirak(c) {      // aracın arkasına, yola enine
+    const fx = Math.sin(c.h), fz = Math.cos(c.h), x = c.x - fx * CIVI.geri, z = c.z - fz * CIVI.geri, y = civiYer(x, z);
+    if (Math.abs(y - c.y) > 1.5) return false;      // havada ya da güverte kenarında açılmaz
+    const mesh = civiModel('serit'); mesh.position.set(x, y + 0.02, z); mesh.rotation.y = c.h; scene.add(mesh);
+    CIVI.s.push({ x, z, y, h: c.h, sahip: c, t: 0, vurulan: [], gordu: [], mesh });
+    if (Math.hypot(x - player.x, z - player.z) < 90) { beep(320, 0.08, 0.14, 'square'); beep(240, 0.12, 0.12, 'square', 0.06); }
+    return true;
+  }
+  function civiOyuncu() {      // E / oyun kolu / dokunmatik düğme
+    const r = G.race; if (!r || r.done || G.state !== 'race' || !CIVI.acik || CIVI.stok <= 0 || player.ski || player.binek) return;
+    if (civiBirak(player)) { CIVI.stok--; civiHud(); r.say.civi = (r.say.civi || 0) + 1; }
+  }
+  function civiHud() {
+    const el = $('civi'), b = $('dokun-civi'), var_ = !!G.race && CIVI.stok > 0;
+    if (el) { el.hidden = !var_; $('civi-n').textContent = CIVI.stok; }
+    if (b) b.hidden = !var_;
+  }
+  function patlat(c, yan, on, neden, kim) {      // c'nin bir lastiği patlar
+    if (c.patlak > 0 || c.ski || c.binek) return;
+    c.patlak = c.isPlayer ? CIVI.oyuncuSure : CIVI.rakipSure; c.patlakYan = yan || 1; c.patlakOn = !!on; c.patlakFaz = 0;
+    const d = Math.hypot(c.x - player.x, c.z - player.z);
+    if (A.ctx && d < 140) {      // patlama: kısa, kalın bir pat ve sönen hava tıslaması
+      const t = A.ctx.currentTime, k = 1 - d / 140, s1 = A.ctx.createBufferSource(), f1 = A.ctx.createBiquadFilter(), g1 = A.ctx.createGain();
+      s1.buffer = A.noise; f1.type = 'lowpass'; f1.frequency.value = 520; g1.gain.setValueAtTime(0.9 * k, t); g1.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      s1.connect(f1); f1.connect(g1); g1.connect(A.master); s1.start(t, Math.random()); s1.stop(t + 0.3);
+      const s2 = A.ctx.createBufferSource(), f2 = A.ctx.createBiquadFilter(), g2 = A.ctx.createGain();
+      s2.buffer = A.noise; f2.type = 'highpass'; f2.frequency.value = 2600; g2.gain.setValueAtTime(0.0001, t); g2.gain.linearRampToValueAtTime(0.16 * k, t + 0.05); g2.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+      s2.connect(f2); f2.connect(g2); g2.connect(A.master); s2.start(t, Math.random()); s2.stop(t + 1.15);
+    }
+    janKivilcim(c, 14);
+    const r = G.race;
+    if (r) (r.patKayit = r.patKayit || []).push([c.isPlayer ? 'oyuncu' : 'rakip', neden, Math.round(r.t), kim && kim.isPlayer ? 'oyuncu' : 'rakip']);      // sınama kaydı
+    if (c.isPlayer) { flash(T('civi.patladi'), T(neden === 'yan' ? 'civi.patladiYan' : 'civi.patladiCivi', kim ? kim.name : ''), 2.2); if (r) r.say.patlak = (r.say.patlak || 0) + 1; }
+    else {
+      c.hamleTip = 'patlak'; c.hamle = c.patlak;      // etikette "lastik patladı" (hamleSay tanınır rakibin hamlesini sayar, artmaz)
+      if (kim === player) { yhOdul(T(neden === 'yan' ? 'civi.yanVurdun' : 'civi.patlattin', c.name), CIVI.odulNitro, CIVI.odulPuan); if (r) r.say.patlattin = (r.say.patlattin || 0) + 1; }
+      else if (d < 80 && !(flashT > 0)) flash('', T('civi.rakipPatladi', c.name), 1.6);
+    }
+  }
+  function janKivilcim(c, n) {      // patlak tekerin jantından kıvılcım
+    if (!KIV.pts) return;
+    const fx = Math.sin(c.h), fz = Math.cos(c.h), rx = -fz, rz = fx, lo = c.patlakOn ? 1.35 : -1.3, la = (c.patlakYan || 1) * 0.85, x = c.x + fx * lo + rx * la, z = c.z + fz * lo + rz * la;
+    for (let k = 0; k < n; k++) {
+      const i = KIV.i; KIV.i = (i + 1) % KIV.n;
+      KIV.pos[i * 3] = x; KIV.pos[i * 3 + 1] = c.y + 0.12; KIV.pos[i * 3 + 2] = z;
+      KIV.vel[i * 3] = -c.vx * 0.25 + rx * la * 2.5 + (Math.random() - 0.5) * 5; KIV.vel[i * 3 + 1] = 1.5 + Math.random() * 4; KIV.vel[i * 3 + 2] = -c.vz * 0.25 + rz * la * 2 + (Math.random() - 0.5) * 4;
+      KIV.life[i] = 0.6 + Math.random() * 0.35;
+    }
+  }
+  const _tek = [[1.35, 0.85], [1.35, -0.85], [-1.3, 0.85], [-1.3, -0.85]];      // teker yerleri: ileri, sağ (araba; üç teker için yaklaşık)
+  function civiAdim(r, dt) {
+    if (!CIVI.acik) { for (const c of cars) c.yanDarbe = null; return; }
+    if (!CIVI.n.length && !CIVI.s.length && !cars.some((c) => c.patlak > 0)) return;
+    // toplanacak kutular
+    for (const n of CIVI.n) {
+      if (!n.kutu && YD.civi) { n.kutu = civiModel('kutu'); n.kutu.position.set(n.x, n.y + 1.1, n.z); scene.add(n.kutu); }
+      if (n.t > 0) { n.t -= dt; if (n.t <= 0) { n.mesh.visible = true; if (n.kutu) n.kutu.visible = true; } continue; }
+      if (n.kutu) { n.kutu.rotation.y += dt * 2.2; n.kutu.position.y = n.y + 1.1 + Math.sin(r.t * 3 + n.x) * 0.15; }
+      for (const c of cars) {
+        if (c.kazaT > 0 || (c.x - n.x) ** 2 + (c.z - n.z) ** 2 > CIVI.toplaYari * CIVI.toplaYari || Math.abs(c.y - n.y) > 3) continue;
+        if (!c.isPlayer || CIVI.stok >= CIVI.enCok) continue;      // kutular oyuncunun: rakip çivisini yarışa elinde başlar (ölçüm: kutu toplayan rakip finalde 4 şerit döktü)
+        CIVI.stok++; civiHud(); yhOdul(T('civi.aldin'), 0, 60); beep(660, 0.08, 0.18, 'square'); beep(990, 0.12, 0.16, 'square', 0.07);
+        n.t = 14; n.mesh.visible = false; if (n.kutu) n.kutu.visible = false; break;
+      }
+    }
+    // yerdeki şeritler: süre, çarpma, rakibin görüp kaçması
+    for (let i = CIVI.s.length - 1; i >= 0; i--) {
+      const q = CIVI.s[i]; q.t += dt;
+      if (q.t > CIVI.omur) { scene.remove(q.mesh); CIVI.s.splice(i, 1); continue; }
+      const ax = Math.cos(q.h), az = -Math.sin(q.h), bx = Math.sin(q.h), bz = Math.cos(q.h);      // şerit ekseni (enine) ve derinliği
+      for (const c of cars) {
+        if (q.vurulan.includes(c) || (c === q.sahip && q.t < 1.5) || c.air || Math.abs(c.y - q.y) > 1.3) continue;
+        const dx0 = c.x - q.x, dz0 = c.z - q.z; if (dx0 * dx0 + dz0 * dz0 > 49) continue;
+        const fx = Math.sin(c.h), fz = Math.cos(c.h), rx = -fz, rz = fx;
+        for (const [lo, la] of _tek) {
+          const dx = dx0 + fx * lo + rx * la, dz = dz0 + fz * lo + rz * la;
+          if (Math.abs(dx * ax + dz * az) < CIVI.en / 2 && Math.abs(dx * bx + dz * bz) < CIVI.derin / 2 + 0.2) { q.vurulan.push(c); patlat(c, Math.sign(la), lo > 0, 'civi', q.sahip); break; }
+        }
+      }
+      for (const c of cars) {      // rakip öndeki şeridi görür: hırsı oranında yana kaçar (şerit başına bir kez karar verir)
+        if (c.isPlayer || q.gordu.includes(c) || c === q.sahip && q.t < 3) continue;
+        const fx = Math.sin(c.h), fz = Math.cos(c.h), dx = q.x - c.x, dz = q.z - c.z, il = dx * fx + dz * fz, yanR = -(dx * fz - dz * fx);      // yanR > 0: şerit sağda
+        if (il < 6 || il > CIVI.gorus || Math.abs(yanR) > 4) continue;
+        q.gordu.push(c);
+        if (Math.random() < 0.25 + 0.5 * (c.hirs || 0.5)) { c.civiKac = 1.8; c.civiHedef = clamp((c.lane || 0) + (yanR > 0 ? 2.9 : -2.9), -YH.serit, YH.serit); }      // şerit +: sol (aiInput)
+      }
+    }
+    // rakip çivi bırakır: oyuncu arkasında, aynı hizada, yakın
+    for (const c of cars) {
+      if (c.isPlayer) continue;
+      c.civiBekle = (c.civiBekle || 0) - dt;
+      if (!(c.civi > 0) || c.civiBekle > 0 || c.air || c.kazaT > 0 || c.finished || player.finished) continue;
+      const fx = Math.sin(c.h), fz = Math.cos(c.h), dx = player.x - c.x, dz = player.z - c.z, il = dx * fx + dz * fz, yan = dx * fz - dz * fx;
+      if (il < -CIVI.rakipYakin && il > -45 && Math.abs(yan) < 3.2 && Math.abs(wrapAngle(player.h - c.h)) < 0.5 && Math.random() < dt * (0.25 + 0.5 * (c.hirs || 0.5)) && civiBirak(c)) {
+        c.civi--; c.civiBekle = CIVI.rakipAra; c.hamleTip = 'civi'; c.hamle = 1.6;
+        if (!(flashT > 0)) flash('', T('civi.dikkat', c.name), 1.6);
+      }
+    }
+    // yandan vuruş (src/arac.js collideCars) ve patlak tekerin kıvılcımı
+    for (const c of cars) {
+      const y = c.yanDarbe; c.yanDarbe = null;
+      if (y && !(c.patlak > 0)) {
+        if (!c.isPlayer && y.kim === player && y.v >= CIVI.yanEsik) patlat(c, y.yan, y.on, 'yan', player);
+        else if (c.isPlayer && !y.kim.isPlayer && y.v >= CIVI.yanEsikOyuncu) patlat(c, y.yan, y.on, 'yan', y.kim);
+      }
+      if (c.patlak > 0 && !c.air && Math.hypot(c.vx, c.vz) > 6) { c.kivT = (c.kivT || 0) - dt; if (c.kivT <= 0) { c.kivT = 0.03; janKivilcim(c, 4); } }
+    }
+  }
   function yhOdul(metin, nitro, puan) {      // küçük ödül yazısı + nitro (pedallıda nefes) + puan
     const c = player, r = G.race;
     if (nitro) { if (c.pedal) c.nefes = Math.min(1, (c.nefes || 0) + nitro); else c.turbo = Math.min(1, (c.turbo || 0) + nitro); }
@@ -16887,6 +17177,7 @@ function cokKur(o) {
         if (Math.abs(lc - oy) < 2 && oi < 9) c.onSinir = Math.max(3, Math.hypot(on.vx, on.vz) - (9 - oi) * 0.6);      // henüz yana açılmadı: tampona girmez
       } else if (!on) c.gecKim = null;
     }
+    if (c.civiKac > 0) { c.civiKac -= dt; hedef = c.civiHedef; oran = Math.max(oran, 6); }      // öndeki çivili şeritten kaçış (CIVI)
     hedef = clamp(hedef, -YH.serit, YH.serit);
     if (r.ev.sehir) {      // şehir yarışı: caddenin genişliği ve trafik önce gelir
       c.trfT = (c.trfT || 0) - dt; if (c.trfT <= 0) { c.trfT = 0.05; trafikKacin(c, R, hedef); }
@@ -17111,12 +17402,13 @@ function cokKur(o) {
   // Start ışıkları: çıkış sırasının 16 m önünde; geri sayımda beş kırmızı sırayla yanar, yarış başlayınca söner.
   // Lastik duvar: keskin virajların dışında asfaltın kenarına kesintisiz dizilir (ydBariyerYer); katıdır (src/kirik.js, tip 2), araç içinden geçemez. En çok YD.enCok blok.
   // Bayrak: bitiş çizgisinin iki yanında. Bariyer yerleri etkinlik başına bir kez hesaplanır (YD.cache); bölge değişince silinir.
-  const YD = { surum: '2026-11-25d', soz: null, isik: null, lamba: [], bayrak: [], cache: {}, acik: null, enCok: 160, olcek: 1.4, kat: 2 };
+  const YD = { surum: '2026-11-29a', soz: null, isik: null, lamba: [], bayrak: [], cache: {}, acik: null, enCok: 160, olcek: 1.4, kat: 2 };
   function ydYukle() {
-    if (!YD.soz) YD.soz = Promise.all(['start-lights', 'tyre-barrier', 'chequered-flag', 'kar-rampa', 'yol-rampa', 'yol-rampa-uzun', 'yol-rampa-kisa', 'kar-rampa-uzun', 'kar-rampa-kisa', 'start-kapi'].map((ad) => new Promise((ok) => {
+    if (!YD.soz) YD.soz = Promise.all(['start-lights', 'tyre-barrier', 'chequered-flag', 'kar-rampa', 'yol-rampa', 'yol-rampa-uzun', 'yol-rampa-kisa', 'kar-rampa-uzun', 'kar-rampa-kisa', 'start-kapi', 'kale-rampa', 'civi-serit'].map((ad) => new Promise((ok) => {
       if (!THREE.GLTFLoader) { ok(null); return; }
       new THREE.GLTFLoader().load('model/yaris/' + ad + '.glb?s=' + YD.surum, (g) => ok(g.scene), undefined, () => ok(null));
-    }))).then(([isik, bariyer, bayrak, rampa, yolRampa, yolUzun, yolKisa, karUzun, karKisa, kapi]) => {
+    }))).then(([isik, bariyer, bayrak, rampa, yolRampa, yolUzun, yolKisa, karUzun, karKisa, kapi, kaleRampa, civi]) => {
+      YD.kaleRampa = kaleRampa; YD.civi = civi;      // kale rampası (KRAMPA) ve çivili şerit (CIVI)
       if (kapi) { YD.kapiBas = kapiKur(kapi, true); YD.kapiBit = kapiKur(kapi, false); }      // start-finiş kapısı (tools/blender/start_kapi.py): yoksa eski gri ışık ve damalı kapı
       if (isik) {
         isik.traverse((m) => { if (m.isMesh) { m.castShadow = true; if (/^Light_/.test(m.name) || (m.parent && /^Light_/.test(m.parent.name))) { m.material = (Array.isArray(m.material) ? m.material[0] : m.material).clone(); YD.lamba.push(m); } } });
@@ -17192,6 +17484,7 @@ function cokKur(o) {
       } else if (YD.isik) { YD.isik.position.set(on.x, groundH(on.x, on.z), on.z); YD.isik.rotation.y = Math.atan2(on.dx, on.dz); YD.isik.visible = true; }
       for (const b of YD.bayrak) { const y = bitYari + 1.6, x = bt.x + bt.dz * y * b.userData.yan, z = bt.z - bt.dx * y * b.userData.yan; b.position.set(x, groundH(x, z), z); b.rotation.y = Math.atan2(bt.dx, bt.dz); b.visible = kapiBos(x, z); }      // bayrak kulenin dışında; binaya düşerse gösterilmez (eskiden sabit ±10,5 m)
       if (ev.parkur) parkurBasla(r); else if (ev.rampa) yolRampaBasla(r);
+      if (R === ev.Rr) kaleRampaGoster();
       if (!YD.bariyer) return;
       const ad = REGION.id + '.' + ev.id + '.' + Math.round(R.L); let c = YD.cache[ad];      // kısa rota (KISA) kendi bariyerlerini alır
       if (!c) {
@@ -17335,7 +17628,7 @@ function cokKur(o) {
     for (const tip of RSIRA) rampaGoster('yol.' + r.ev.id + '.' + tip, YD.yolRampaTur && YD.yolRampaTur[tip], y.filter((p) => p.tip === tip));
   }
   function parkurBitir() {
-    PRK.rampa = []; PRK.R = null;
+    PRK.rampa = []; PRK.R = null; PRK.kopru = []; if (KRAMPA.kok) KRAMPA.kok.visible = false;
     for (const k in PARKUR.kok) PARKUR.kok[k].visible = false;
   }
   function ydBitir() {
@@ -17374,6 +17667,7 @@ function cokKur(o) {
     if (k.ekran) {
       k.cv = document.createElement('canvas'); k.cv.width = KAPI.en; k.cv.height = KAPI.boy; k.x = k.cv.getContext('2d');
       k.tex = new THREE.CanvasTexture(k.cv); k.tex.encoding = THREE.sRGBEncoding; k.tex.anisotropy = 4;
+      k.tex.repeat.x = -1; k.tex.offset.x = 1;      // 29 Kas 2026: yaklaşan sürücünün gördüğü yüzde yazı ayna gibi ters çıkıyordu ("Finish" tersten okunuyordu); doku yatayda çevrildi
       Object.assign(k.ekran, { map: k.tex, emissiveMap: k.tex, roughness: 0.35, metalness: 0 }); k.ekran.color.set(0xffffff); k.ekran.emissive.set(0xffffff); k.ekran.emissiveIntensity = 1.7; k.ekran.toneMapped = false; k.ekran.needsUpdate = true;
     }
     for (const m of k.led) { m.emissive.set(0xff8a1e); m.color.set(0xffb040); m.toneMapped = false; }
@@ -17435,8 +17729,8 @@ function cokKur(o) {
   let flashLater = null;
   function clearRace() {
     G.race = null; G.goal = null; flashLater = null;
-    yhNitroSil(); ydBitir(); for (const c of cars) { c.kazaT = 0; c.can = 1; c.tbAktif = false; c.vSinir = 0; c.trfSerit = null; c.bitkinT = 0; c.gucKat = c.hizKat = 1; }
-    player.lane = 0; trafikHedef();      // şehir yarışının seyrek trafiği ayardaki yoğunluğa döner
+    yhNitroSil(); civiSil(); CIVI.stok = 0; ydBitir(); for (const c of cars) { c.patlak = 0; c.yanDarbe = null; c.kazaT = 0; c.can = 1; c.tbAktif = false; c.vSinir = 0; c.trfSerit = null; c.bitkinT = 0; c.gucKat = c.hizKat = 1; }
+    civiHud(); player.lane = 0; trafikHedef();      // şehir yarışının seyrek trafiği ayardaki yoğunluğa döner
     nisanBirak(); ekCagir('sahneSifirla'); vakitZorlaAyarla(null);      // binek ve fırtına gibi geçici vakit yalnız onu açan sahnede kalır
     if (player.ski) setSki(false);
     $('mutfak').hidden = true; $('btn-salon').hidden = true;
@@ -17585,7 +17879,7 @@ function cokKur(o) {
     if (ev.turnuva && (!G.tur || G.tur.bitti || G.tur.sinif !== sn)) turnuvaKur(sn);      // süren turnuva kaldığı turdan devam eder; araç sınıfı değişirse yeniden başlar
     const tur = ev.turnuva ? G.tur : null;
     G.lastEvent = ev; G.lastSinif = sn;
-    const K = sinifRota(ev, sn), R = K || (ev.Rcik && sn !== 'car' ? kaleKisa(ev) || ev.Rcik : ev.R), laps = K ? 1 : ev.laps,      /* kale döngüsü: arabayla yol ağından 4,1 km; üç tekerlerle araziden kısa dönüş 1,9 km (Rkisa) */
+    const K = sinifRota(ev, sn), R = K || (ev.Rcik ? (sn !== 'car' ? kaleKisa(ev) || ev.Rcik : kaleRampali(ev) || ev.R) : ev.R), laps = K ? 1 : ev.laps,      /* arabayla kale: rampalı rota (KRAMPA) */      /* kale döngüsü: arabayla yol ağından 4,1 km; üç tekerlerle araziden kısa dönüş 1,9 km (Rkisa) */
       cps = makeCps(ev, R, laps);
     G.race = { ev, R, cps, cpi: 0, t: 0, count: 3.9, lastBeep: 4, done: false, doneT: 0, total: R.loop ? R.L * laps : R.L, place: 1, sinif: sn, laps, kisa: !!K };
     kizTemizle();
@@ -17609,6 +17903,7 @@ function cokKur(o) {
         if (ev.tanitim) { c.power *= TAN.guc; c.vmax *= TAN.hiz; }      // ilk yarış: nitroyu kullanan yeni oyuncu yetişip geçebilsin
         if (tur) { const f = (TURNUVA.hiz[sn] || TURNUVA.hiz.car)[tur.tur]; c.skill = f + (gm ? (gm.hiz - 1) * 0.5 : 0); c.power = B.power * B.taban * (1 - (1 - f) * 0.3); c.vmax = B.vmax * B.taban * f; } }
     });
+    PRK.kopru = R === ev.Rr && KRAMPA.yer ? [KRAMPA.yer] : [];      // kale rampası: geri sayımdan itibaren araç zemini (model ydBasla'da)
     if (!ev.ozel) { yhBasla(G.race, tur); ydBasla(G.race); }
     putGate(gate1, R, 0);
     if (!R.loop) putGate(gate2, R, R.L - 0.05);
@@ -18913,6 +19208,7 @@ function cokKur(o) {
         if (r.R.loop ? c.prog >= r.total : c.ri >= r.R.n - 2) { c.finished = true; c.finishTime = r.saat; c.bitisSira = r.biten = (r.biten || 0) + 1; }
       }
       if (cars.length > 1 && !player.binek) { if (player.ski) kayakTemas(cars); else collideCars(cars); }
+      if (!r.ev.ozel) civiAdim(r, dt);      // çivili şerit, yandan vuruş, patlak lastik (CIVI)
       if (!r.done && r.ev.turnuva && cars[0].finished) { r.gecT = (r.gecT || 0) + dt; if (r.gecT > 2.5) finishRace(true); }      // rakip zirvede: 2,5 sn sonra tur biter
       if (!r.done) {
         const cp = r.cps[r.cpi];
@@ -20429,7 +20725,7 @@ function cokKur(o) {
     teleport(x, z, h) { placeCar(player, x, z, h || 0); camSnap = true; },
     groundH,
     ETK, MENU_ETK, UCT, etkGrupSec, hedef, hedefYazi, ALEV, CANV, canVur, izlAdim, updateHud, poseCar, VIRAJ, ISIT, TISIK, RDEV, rakipDevrikAdim, STORY, get hikaye() { return S; }, isitEksik() { const d = havuzDokular(dokular(scene, new Set())); dokular(UZAK.sahne, d); const e = []; for (const t of d) { if (!t.image || t.isRenderTargetTexture) continue; if (renderer.properties.get(t).__version !== t.version) e.push([t.name || String(t.image.src || t.image.currentSrc || '').split('/').pop() || t.uuid.slice(0, 6), t.image.width, t.image.height]); } return e; }, trafikSec(v) { AYAR.trafik = !!v; applySettings(false); },
-    wallCount: () => WSEG.length / 4, segCount: () => SEG.length / 7, texMissing: () => TEX.missing, trafik: TRF, vakitSec, vakitZorla: vakitZorlaAyarla, get ek() { return Object.keys(EK.paket); }, get turnuva() { return G.tur; }, TURNUVA, turnuvaKur, HH, KIV, kivilcim, IZL, LIZ, VTR, finishRace, showResult, startTanitim, TAN, startStory, get kamFov() { return camera.fov; }, agacYakin: (x, z) => (AGAC_HAVUZ ? AGAC_HAVUZ.enYakin(x, z) : null), get kapiYari() { return YD.kapiBit && YD.kapiBit.g.visible ? YD.kapiBit.yari : gate1.userData.yari; }, kapiTara(id, d0, d1) { const R = EVENTS.find((e) => e.id === id).R, o = []; for (let d = d0; d <= d1; d += 2) { const q = routePoint(R, d), p = { x: q.x, z: q.z, dx: q.dx, dz: q.dz }, rd = roadAt(p.x, p.z), nx = p.dz, nz = -p.dx; o.push([d, rd && rd.on ? +rd.hw.toFixed(1) : null, +kapiYari(p).toFixed(1), +wallDist(p.x + nx * 4, p.z + nz * 4).toFixed(1), +wallDist(p.x - nx * 4, p.z - nz * 4).toFixed(1), +(binaUst(p.x + nx * 4, p.z + nz * 4) - groundH(p.x + nx * 4, p.z + nz * 4)).toFixed(1), +(binaUst(p.x - nx * 4, p.z - nz * 4) - groundH(p.x - nx * 4, p.z - nz * 4)).toFixed(1)]); } return o; }, VAKIT, vakitUygula, get vakitGu() { return vakitG; }, get renderer() { return renderer; }, get kapi() { return YD.kapiBas ? { bas: YD.kapiBas.g.visible, bit: YD.kapiBit.g.visible, basYari: YD.kapiBas.yari, bitYari: YD.kapiBit.yari, ekran: YD.kapiBas.anahtar, eskiIsik: !!(YD.isik && YD.isik.visible), eskiKapi: gate1.visible || gate2.visible } : null; }, wallDist, wallRay, binaUst, kaleKisa, kirikKati: () => KIRIK.oge.filter((o) => o.tip !== 1 && !o.kapali && o.durum === 0).map((o) => [o.x, o.z, o.r || 0]), initAudio, sesGorunur, get sesDurum() { return A.ctx ? A.ctx.state : 'yok'; }, get kamYer() { const c = player, dx = camera.position.x - c.x, dz = camera.position.z - c.z; return { geri: -(dx * Math.sin(c.h) + dz * Math.cos(c.h)), yan: dx * Math.cos(c.h) - dz * Math.sin(c.h), yuk: camera.position.y - c.y, yerden: camera.position.y - groundH(camera.position.x, camera.position.z) }; }, YH, YD, ydYukle, ydBariyerYer, PRK, PARKUR, parkurYer, KTUR, YOLR, RTUR, yolRampaYer, RKIM, RKE, rkDal, rkEtiketAdim, rakipHirs, rotaEgrilik, YT, ytKarar, ytYolBul, okAdim, galeri: { liste: GALERI, get durum() { return GAL; }, sec: galeriSec, tak: galeriTak, ciz: galeriCiz }, yhKaza: (c) => yhKaza(c || player, G.race), yhOdul, get vakit() { return { g: vakitG, n: geceN, secim: AYAR.vakit }; }, set vakitG(v) { AYAR.vakit = v < 0.5 ? 'gunduz' : v < 1.5 ? 'gunbatimi' : 'gece'; vakitG = v; vakitUygula(v); }, mobil: MOBIL, gol: GOL, mutfak: MUTFAK, startErzak, setVehicle, get para() { return G.para; }, set para(v) { G.para = v; store.set('para', v); updateKasa(); }, owns, get sahip() { return SAHIP.slice(); },
+    wallCount: () => WSEG.length / 4, segCount: () => SEG.length / 7, texMissing: () => TEX.missing, trafik: TRF, vakitSec, vakitZorla: vakitZorlaAyarla, get ek() { return Object.keys(EK.paket); }, get turnuva() { return G.tur; }, TURNUVA, turnuvaKur, HH, KIV, kivilcim, IZL, LIZ, VTR, finishRace, showResult, startTanitim, TAN, startStory, get kamFov() { return camera.fov; }, agacYakin: (x, z) => (AGAC_HAVUZ ? AGAC_HAVUZ.enYakin(x, z) : null), get kapiYari() { return YD.kapiBit && YD.kapiBit.g.visible ? YD.kapiBit.yari : gate1.userData.yari; }, kapiTara(id, d0, d1) { const R = EVENTS.find((e) => e.id === id).R, o = []; for (let d = d0; d <= d1; d += 2) { const q = routePoint(R, d), p = { x: q.x, z: q.z, dx: q.dx, dz: q.dz }, rd = roadAt(p.x, p.z), nx = p.dz, nz = -p.dx; o.push([d, rd && rd.on ? +rd.hw.toFixed(1) : null, +kapiYari(p).toFixed(1), +wallDist(p.x + nx * 4, p.z + nz * 4).toFixed(1), +wallDist(p.x - nx * 4, p.z - nz * 4).toFixed(1), +(binaUst(p.x + nx * 4, p.z + nz * 4) - groundH(p.x + nx * 4, p.z + nz * 4)).toFixed(1), +(binaUst(p.x - nx * 4, p.z - nz * 4) - groundH(p.x - nx * 4, p.z - nz * 4)).toFixed(1)]); } return o; }, VAKIT, vakitUygula, get vakitGu() { return vakitG; }, get renderer() { return renderer; }, get kapi() { return YD.kapiBas ? { bas: YD.kapiBas.g.visible, bit: YD.kapiBit.g.visible, basYari: YD.kapiBas.yari, bitYari: YD.kapiBit.yari, ekran: YD.kapiBas.anahtar, eskiIsik: !!(YD.isik && YD.isik.visible), eskiKapi: gate1.visible || gate2.visible } : null; }, wallDist, wallRay, binaUst, kaleKisa, kirikKati: () => KIRIK.oge.filter((o) => o.tip !== 1 && !o.kapali && o.durum === 0).map((o) => [o.x, o.z, o.r || 0]), initAudio, sesGorunur, get sesDurum() { return A.ctx ? A.ctx.state : 'yok'; }, get kamYer() { const c = player, dx = camera.position.x - c.x, dz = camera.position.z - c.z; return { geri: -(dx * Math.sin(c.h) + dz * Math.cos(c.h)), yan: dx * Math.cos(c.h) - dz * Math.sin(c.h), yuk: camera.position.y - c.y, yerden: camera.position.y - groundH(camera.position.x, camera.position.z) }; }, YH, YD, ydYukle, ydBariyerYer, PRK, PARKUR, KRAMPA, kaleRampaYer, kaleRampali, CIVI, civiOyuncu, civiBirak, civiHud, patlat, parkurYer, KTUR, YOLR, RTUR, yolRampaYer, RKIM, RKE, rkDal, rkEtiketAdim, rakipHirs, rotaEgrilik, YT, ytKarar, ytYolBul, okAdim, galeri: { liste: GALERI, get durum() { return GAL; }, sec: galeriSec, tak: galeriTak, ciz: galeriCiz }, yhKaza: (c) => yhKaza(c || player, G.race), yhOdul, get vakit() { return { g: vakitG, n: geceN, secim: AYAR.vakit }; }, set vakitG(v) { AYAR.vakit = v < 0.5 ? 'gunduz' : v < 1.5 ? 'gunbatimi' : 'gece'; vakitG = v; vakitUygula(v); }, mobil: MOBIL, gol: GOL, mutfak: MUTFAK, startErzak, setVehicle, get para() { return G.para; }, set para(v) { G.para = v; store.set('para', v); updateKasa(); }, owns, get sahip() { return SAHIP.slice(); },
     cok: COK,      // birlikte sürüş: .durum, .kur(), .katil(kod), .ayril(), .sunucuAyarla(adres)
     gl: () => GLB,      // grafik bağlamı: kaçıncı denemede açıldı
     kediler: () => cats.map((c) => ({ canli: !!c.kedi, gorunur: c.mesh.visible, got: c.got })),
