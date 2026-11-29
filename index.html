@@ -17819,7 +17819,7 @@ function cokKur(o) {
       const parca = m.name.split('__')[0], mad = (m.material && m.material.name) || '';
       if (parca === 'sol' || parca === 'sag' || parca === 'kiris') k[parca].push(m);
       if (/^lamba-\d/.test(mad) || /^led/.test(mad) || mad === 'ekran' || mad === 'dama') m.material = m.material.clone();      // örnek başına (doku ve ışık ayrı)
-      if (/^lamba-\d/.test(mad)) k.lamba[+mad.split('-')[1] - 1] = m.material;
+      if (/^lamba-\d/.test(mad)) k.lamba[5 - +mad.split('-')[1]] = m.material;      // lamba-1 yaklaşan sürücünün sağında: sıra ters alınır, lambalar soldan sağa yanar
       else if (/^led/.test(mad)) k.led.push(m.material);
       else if (mad === 'dama') k.dama = m.material;
       else if (mad === 'ekran') k.ekran = m.material;
@@ -17833,7 +17833,7 @@ function cokKur(o) {
     if (k.ekran) {
       k.cv = document.createElement('canvas'); k.cv.width = KAPI.en; k.cv.height = KAPI.boy; k.x = k.cv.getContext('2d');
       k.tex = new THREE.CanvasTexture(k.cv); k.tex.encoding = THREE.sRGBEncoding; k.tex.anisotropy = 4;
-      if (!bas) { k.tex.repeat.x = -1; k.tex.offset.x = 1; }      // 29 Kas 2026: bitiş kapısında yaklaşan sürücüye "Finish" ayna gibi ters çıkıyordu; yalnız bitişte çevrilir (start kapısında geri sayım zaten doğruydu, çevirince ters oldu)
+      k.tex.flipY = false;      // 29 Kas 2026: glTF ağında v=0 üstte; tuval dokusu flipY açıkken yazı baş aşağı çıkıyordu (oyuncu "ters tabela" dedi, iki kapıda da). Yatay çevirme gerekmez: iki yüz de soldan sağa okunur (start_kapi.py)
       Object.assign(k.ekran, { map: k.tex, emissiveMap: k.tex, roughness: 0.35, metalness: 0 }); k.ekran.color.set(0xffffff); k.ekran.emissive.set(0xffffff); k.ekran.emissiveIntensity = 1.7; k.ekran.toneMapped = false; k.ekran.needsUpdate = true;
     }
     for (const m of k.led) { m.emissive.set(0xff8a1e); m.color.set(0xffb040); m.toneMapped = false; }
