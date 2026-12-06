@@ -20296,7 +20296,7 @@ function cokKur(o) {
   // Düz geçilen dört yol ağzında konuşmaz. Ters yönde gidince geri dönüşü, rotadan 45 m'den fazla uzaklaşınca rotaya dönüşü gösterir.
   // Yarışta yol rotadır (G.race.R); rotasız işte (taksi, teslimat, servis, erzak) yol ağından en kısa yol bulunur (ytYolBul), yoldan çıkınca
   // ya da 4 sn'de bir yenilenir. Ağ: yaya yolları dışındaki bütün yollar (D.roads sınıf ≤ 7); ayrım = en az üç kolun buluştuğu ham OSM düğümü.
-  const YT = { D: null, dug: [], ken: [], izg: null, kizg: null, yol: null, yolT: 0, gx: 0, gz: 0, yi: 0, son: null, tersT: 0 };
+  const YT = { D: null, dug: [], ken: [], izg: null, kizg: null, yol: null, yolT: 0, gx: 0, gz: 0, yi: 0, son: null, tersT: 0, hizaAci: 0.87, hizaM: 12, hizaIleri: 24, hizaSure: 0.8, hizaT: 0 };      // hiza*: okAdim hizasız araç (50°, 12 m, 24 m ilerisi, 0,8 sn sürerse)
   function ytAg() {
     if (YT.D === D) return;
     YT.D = D;
@@ -20488,6 +20488,19 @@ function cokKur(o) {
         if (en !== null) { o.aci = wrapAngle(Math.atan2(R.x[en] - c.x, R.z[en] - c.z) - c.h); o.karar = true; o.m = Math.sqrt(ed); }
         else { o.aci = 0; o.karar = false; }
       }
+      // Hizasız (6 Ara 2026; kurucu, Kale Tırmanışı başında: "ok solu gösteriyor döndükçe yine aynı şekilde gösteriyor"): bayrak ve çift ok rotanın
+      // kendisini anlatır, aracın baktığı yönü hesaba katmaz; araç dönünce işaret değişmiyordu. Araç rotanın gidişinden YT.hizaAci'dan çok sapmışsa
+      // ya da rotadan YT.hizaM m'den uzaksa (ama 45 m'den yakınsa: o durum yukarıda) tek ok, rotada YT.hizaIleri m ilerideki noktayı aracın
+      // yönüne göre gösterir; araç döndükçe ok döner. Metre sıradaki kontrol noktasına.
+      else {
+        const i = clamp(c.ri, 0, R.n - 1), j = R.loop ? (i + 1) % R.n : Math.min(R.n - 1, i + 1), k = j === i ? Math.max(0, i - 1) : i;
+        const sapma = Math.abs(wrapAngle(Math.atan2(R.x[j] - R.x[k], R.z[j] - R.z[k]) - c.h));
+        YT.hizaT = sapma > YT.hizaAci || y.uzak > YT.hizaM ? (YT.hizaT || 0) + dt : 0;      // kavşakta dönerken kısa sapma sayılmaz (ok dönüşten sonra yeniden yanıyordu)
+        if (YT.hizaT > YT.hizaSure) {
+          const q = R.loop ? (i + Math.ceil(YT.hizaIleri / 4)) % R.n : Math.min(R.n - 1, i + Math.ceil(YT.hizaIleri / 4));
+          o.aci = wrapAngle(Math.atan2(R.x[q] - c.x, R.z[q] - c.z) - c.h); o.karar = true; o.hiza = true; if (cp) o.m = Math.hypot(cp.x - c.x, cp.z - c.z);
+        }
+      }
     } else if (gl) {
       YT.yolT -= dt;
       const yeni = YT.gx !== gl.x || YT.gz !== gl.z;
@@ -20506,12 +20519,12 @@ function cokKur(o) {
       } else { _ok.aci = 0; _ok.karar = false; _ok.m = Math.hypot(gl.x - c.x, gl.z - c.z); o = _ok; }      // yol ağı dışında: ok dik durur, uzaklık kuş uçuşu
     }
     if (!o) return;
-    const ters = !!o.ters; o.ters = false;
+    const ters = !!o.ters, hiza = !!o.hiza; o.ters = false; o.hiza = false;
     o.aci = clamp(o.aci, -Math.PI / 2, Math.PI / 2);      // geri dönüş oku yok: en çok sağ ya da sol
     // Tek işaret: önce gelen manevra. Kavşak (ya da rotaya dönüş) oku yanıyorsa ve viraj ondan önce değilse ok; viraj önceyse çift ok (yön, sertlik rengi);
     // ikisi de yoksa bayrak simgesiyle sıradaki kontrol noktasına (rotasız işte hedefe) kalan metre. Metre hep gösterilen şeye aittir.
     const v = r ? VIRAJ : null;
-    const mod = ters ? 'ters' : o.karar ? (v && v.kat && v.m + 25 < o.m ? 'viraj' : 'kavsak')      /* kavşaktaki dönüşün eğriliği kavşaktan ~16 m önce başlar: 25 m içindeki viraj aynı manevradır */ : v && v.kat ? 'viraj' : 'hedef';
+    const mod = ters ? 'ters' : hiza ? 'kavsak' : o.karar ? (v && v.kat && v.m + 25 < o.m ? 'viraj' : 'kavsak')      /* kavşaktaki dönüşün eğriliği kavşaktan ~16 m önce başlar: 25 m içindeki viraj aynı manevradır */ : v && v.kat ? 'viraj' : 'hedef';
     const m = mod === 'viraj' ? v.m : o.m;
     const s = YT.son || (YT.son = { aci: NaN, karar: null, cls: '' });
     s.karar = mod === 'kavsak'; s.mod = mod; s.m = m; s.mJ = o.karar && !ters ? o.m : null; s.mV = v && v.kat ? v.m : null;      // sınama için
